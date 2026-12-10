@@ -165,3 +165,6 @@ SIMPLE_JWT = {
 import sys
 if "test" in sys.argv:
     PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+
+# Google sign-in (the OAuth Web client ID is public, not a secret)
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "")
