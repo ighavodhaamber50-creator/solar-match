@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "accounts",
     "installers",
     "quotations",
+    "reviews",
 ]
 
 MIDDLEWARE = [

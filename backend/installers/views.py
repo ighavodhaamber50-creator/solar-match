@@ -1,4 +1,5 @@
-﻿from django.shortcuts import get_object_or_404
+﻿from django.db.models import Avg, Count, Q
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import generics, status
 from rest_framework.pagination import PageNumberPagination
@@ -16,6 +17,14 @@ from .serializers import (
 )
 
 Status = InstallerProfile.VerificationStatus
+
+
+def approved_with_ratings():
+    visible = Q(reviews__status="visible")
+    return InstallerProfile.objects.filter(verification_status=Status.APPROVED).annotate(
+        average_rating=Avg("reviews__rating", filter=visible),
+        review_count=Count("reviews", filter=visible),
+    ).order_by("-created_at", "id")
 
 
 class StandardPagination(PageNumberPagination):
@@ -54,7 +63,7 @@ class PublicInstallerListView(generics.ListAPIView):
     pagination_class = StandardPagination
 
     def get_queryset(self):
-        queryset = InstallerProfile.objects.filter(verification_status=Status.APPROVED)
+        queryset = approved_with_ratings()
         params = self.request.query_params
         if params.get("state"):
             queryset = queryset.filter(state__iexact=params["state"])
@@ -68,7 +77,7 @@ class PublicInstallerListView(generics.ListAPIView):
 class PublicInstallerDetailView(generics.RetrieveAPIView):
     serializer_class = PublicInstallerSerializer
     permission_classes = [AllowAny]
-    queryset = InstallerProfile.objects.filter(verification_status=Status.APPROVED)
+    queryset = approved_with_ratings()
 
 
 class AdminInstallerListView(generics.ListAPIView):

@@ -16,9 +16,22 @@ class InstallerProfileSerializer(serializers.ModelSerializer):
 
 
 class PublicInstallerSerializer(serializers.ModelSerializer):
+    average_rating = serializers.SerializerMethodField()
+    review_count = serializers.SerializerMethodField()
+
     class Meta:
         model = InstallerProfile
-        fields = ("id", "company_name", "description", "state", "city", "years_in_business", "website")
+        fields = (
+            "id", "company_name", "description", "state", "city", "years_in_business",
+            "website", "average_rating", "review_count",
+        )
+
+    def get_average_rating(self, obj):
+        value = getattr(obj, "average_rating", None)
+        return round(float(value), 1) if value is not None else None
+
+    def get_review_count(self, obj):
+        return getattr(obj, "review_count", 0)
 
 
 class AdminInstallerSerializer(InstallerProfileSerializer):
