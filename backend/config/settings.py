@@ -49,6 +49,8 @@ INSTALLED_APPS = [
     "quotations",
     "reviews",
     "assessments",
+    "reports",
+    "adminpanel",
 ]
 
 MIDDLEWARE = [

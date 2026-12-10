@@ -8,4 +8,6 @@ urlpatterns = [
     path("api/quotations/", include("quotations.urls")),
     path("api/reviews/", include("reviews.urls")),
     path("api/assessments/", include("assessments.urls")),
+    path("api/reports/", include("reports.urls")),
+    path("api/admin-panel/", include("adminpanel.urls")),
 ]
