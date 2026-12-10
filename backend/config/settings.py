@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "corsheaders",
     "accounts",
     "installers",
+    "quotations",
 ]
 
 MIDDLEWARE = [
