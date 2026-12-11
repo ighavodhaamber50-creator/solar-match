@@ -1,4 +1,4 @@
-﻿from django.conf import settings
+from django.conf import settings
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token
 from rest_framework import serializers
@@ -10,6 +10,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 
 from .models import User
 from .serializers import UserSerializer
+from .tokens import revoke_all_tokens
 
 
 def verify_google_token(token):
@@ -54,10 +55,18 @@ class GoogleLoginView(APIView):
                 first_name=claims.get("given_name", ""),
                 last_name=claims.get("family_name", ""),
                 role=serializer.validated_data.get("role", User.Role.CUSTOMER),
+                email_verified=True,
             )
             user.set_unusable_password()
             user.save()
             created = True
+        elif not user.email_verified:
+            # Google proved ownership of this address. Anyone who pre-registered it with a
+            # password but never verified it must not keep access.
+            user.set_unusable_password()
+            user.email_verified = True
+            user.save(update_fields=["password", "email_verified"])
+            revoke_all_tokens(user)
         if not user.is_active:
             return Response({"detail": "This account is disabled."}, status=403)
 

@@ -1,4 +1,4 @@
-from rest_framework.test import APITestCase
+﻿from rest_framework.test import APITestCase
 
 from .models import User
 
@@ -10,6 +10,9 @@ class AuthApiTests(APITestCase):
         data = {"email": "ada@example.com", "password": STRONG_PASSWORD}
         data.update(overrides)
         return self.client.post("/api/auth/register/", data, format="json")
+
+    def verify(self, email="ada@example.com"):
+        User.objects.filter(email=email).update(email_verified=True)
 
     def test_register_customer_by_default(self):
         response = self.register()
@@ -36,6 +39,7 @@ class AuthApiTests(APITestCase):
 
     def test_login_returns_tokens(self):
         self.register()
+        self.verify()
         response = self.client.post(
             "/api/auth/login/",
             {"email": "ada@example.com", "password": STRONG_PASSWORD},
@@ -47,6 +51,7 @@ class AuthApiTests(APITestCase):
 
     def test_wrong_password_rejected(self):
         self.register()
+        self.verify()
         response = self.client.post(
             "/api/auth/login/",
             {"email": "ada@example.com", "password": "wrong-password"},
@@ -59,6 +64,7 @@ class AuthApiTests(APITestCase):
 
     def test_me_returns_current_user_and_role_is_read_only(self):
         self.register()
+        self.verify()
         token = self.client.post(
             "/api/auth/login/",
             {"email": "ada@example.com", "password": STRONG_PASSWORD},

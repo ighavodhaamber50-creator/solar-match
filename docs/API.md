@@ -1,4 +1,4 @@
-﻿# Solar Match API reference
+# Solar Match API reference
 
 Backend: Django REST Framework. This document is the contract between backend and frontend.
 Base URL in development: `http://127.0.0.1:8000`. All endpoints live under `/api/`.
@@ -17,7 +17,7 @@ Base URL in development: `http://127.0.0.1:8000`. All endpoints live under `/api
   - `401` not logged in, token expired, or account deactivated
   - `403` logged in but the wrong role (or an installer whose profile is not yet approved)
   - `404` not found, or not yours (other people's records return 404, never their data)
-  - `429` too many attempts. Login, register, Google sign-in and logout allow 10 per minute per IP.
+  - `429` too many attempts. Login, register, Google sign-in and logout allow 10 per minute per IP. Resend-verification and password-reset requests allow 5 per hour per IP.
 - **Roles:** `customer`, `installer`, `admin`. Admins cannot be created through the API.
 
 ## Access at a glance
@@ -39,9 +39,11 @@ Base URL in development: `http://127.0.0.1:8000`. All endpoints live under `/api
 Body: `email` (required, unique), `password` (required, at least 8 characters, not too common), `first_name`, `last_name`, `phone_number` (all optional), `role` (`customer` or `installer`, default `customer`).
 Response `201`: `{"id", "email", "first_name", "last_name", "phone_number", "role"}`. The password is never returned.
 `role: "admin"` is rejected with `400`.
+A verification email is sent, and the account cannot log in until the link in it has been used.
 
 ### POST /api/auth/login/
 Body: `{"email", "password"}`. Response `200`: `{"access", "refresh"}`. `401` for wrong credentials or a deactivated account.
+`403` with `{"detail": "...", "code": "email_not_verified"}` when the password is correct but the email has not been verified yet. Show a "check your inbox" message with a resend button.
 After login, call `/api/auth/me/` to learn the user's role and decide which screens to show.
 
 ### POST /api/auth/google/
@@ -59,8 +61,20 @@ Body: `{"refresh"}`. Response `200`: `{"access", "refresh"}`.
 ### POST /api/auth/logout/
 Body: `{"refresh"}`. Response `204`. Revokes the refresh token. Call it when the user logs out. `400` if the token is missing or invalid.
 
+### POST /api/auth/verify-email/
+Body: `{"token"}`, taken from the link in the verification email. Response `200`: `{"detail": "..."}`. `400` if the link is invalid or expired (links last 3 days). Safe to call twice.
+
+### POST /api/auth/resend-verification/
+Body: `{"email"}`. Always responds `200` with the same message, whether or not the account exists or still needs verification, so it cannot be used to discover registered emails. Limited to 5 requests per hour per IP.
+
+### POST /api/auth/password-reset/
+Body: `{"email"}`. Always responds `200` with the same message. If the account exists, an email with a reset link (valid for 1 hour) is sent. Limited to 5 requests per hour per IP.
+
+### POST /api/auth/password-reset/confirm/
+Body: `{"uid", "token", "password"}`, taken from the link in the email. Response `200`. `400` for an invalid, expired or already used link, or a weak password. A successful reset also marks the email as verified and revokes every refresh token, so the user is logged out everywhere (an access token stays valid until it expires, at most 30 minutes).
+
 ### GET /api/auth/me/ (login required)
-Response: `{"id", "email", "first_name", "last_name", "phone_number", "role"}`.
+Response: `{"id", "email", "first_name", "last_name", "phone_number", "role", "email_verified"}`.
 `PATCH` the same URL to update `first_name`, `last_name` or `phone_number`. `id`, `email` and `role` are read-only.
 
 ## 2. Installers
@@ -218,3 +232,5 @@ Response:
 5. **Google button:** use Google Identity Services with the shared Client ID, then send the returned `credential` to `/api/auth/google/`.
 6. **Contact details** appear only in `customer_contact`, and only after acceptance. Do not try to build them from other fields.
 7. **Rate limits:** on `429`, show "Too many attempts, please try again in a minute."
+8. **Email links:** emails point to `<frontend>/verify-email?token=...` and `<frontend>/reset-password?uid=...&token=...`. The frontend must provide those two pages, read the values from the URL, and send them to the matching endpoint.
+9. **Unverified accounts:** after registering, show "check your email" instead of logging the user in. Offer a resend button that calls `/api/auth/resend-verification/`.
