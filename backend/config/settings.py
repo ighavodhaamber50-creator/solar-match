@@ -185,7 +185,7 @@ REST_FRAMEWORK["DEFAULT_THROTTLE_CLASSES"] = [
 REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"] = {
     "anon": "100000/min" if _testing else "120/min",
     "user": "100000/min" if _testing else "300/min",
-    "auth": "100000/min" if _testing else "10/min",
+    "auth": "100000/min" if _testing else os.getenv("THROTTLE_AUTH", "10/min"),
 }
 
 # Refresh tokens rotate on use and the old one is blacklisted
@@ -228,4 +228,4 @@ else:
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Solar Match <no-reply@solarmatch.local>")
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173").rstrip("/")
 PASSWORD_RESET_TIMEOUT = 3600  # reset links last one hour
-REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["email"] = "100000/hour" if _testing else "5/hour"
+REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["email"] = "100000/hour" if _testing else os.getenv("THROTTLE_EMAIL", "5/hour")
