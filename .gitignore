@@ -5,3 +5,5 @@ __pycache__/
 db.sqlite3
 .vscode/
 node_modules/
+
+backend/staticfiles/
