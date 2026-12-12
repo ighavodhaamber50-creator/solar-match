@@ -253,3 +253,8 @@ elif not os.getenv("DB_NAME"):
 # Production serves JSON only (no browsable API page)
 if not DEBUG:
     REST_FRAMEWORK["DEFAULT_RENDERER_CLASSES"] = ["rest_framework.renderers.JSONRenderer"]
+
+# Render sets this automatically; allow the service's own address
+_render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+if _render_host and _render_host not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(_render_host)
