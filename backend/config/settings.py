@@ -258,3 +258,17 @@ if not DEBUG:
 _render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME")
 if _render_host and _render_host not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(_render_host)
+
+# --- Email over HTTPS (Brevo), for hosts that block SMTP such as Render's free tier ---
+_brevo_key = os.getenv("BREVO_API_KEY", "")
+if _brevo_key:
+    MAILERS = {
+        "default": {
+            "BACKEND": "accounts.brevo_backend.BrevoEmailBackend",
+            "OPTIONS": {
+                "api_key": _brevo_key,
+                "sender_email": os.getenv("EMAIL_SENDER_ADDRESS", ""),
+                "sender_name": os.getenv("EMAIL_SENDER_NAME", "Solar Match"),
+            },
+        }
+    }

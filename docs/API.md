@@ -202,11 +202,14 @@ Body: `{"status": "actioned" | "dismissed", "note": "..."}`. `note` is required.
 
 ### GET /api/admin-panel/users/
 Query: `role`, `is_active` (`true` or `false`), `q` (searches email and names), `page`.
-Items: `{"id", "email", "first_name", "last_name", "phone_number", "role", "is_active", "date_joined", "last_login"}`.
+Items: `{"id", "email", "first_name", "last_name", "phone_number", "role", "email_verified", "is_active", "date_joined", "last_login"}`.
 
 ### POST /api/admin-panel/users/<id>/active/
 Body: `{"is_active": true | false}`. A deactivated user cannot log in and their existing tokens stop working immediately.
 `400` when trying to change your own account or another administrator.
+
+### POST /api/admin-panel/users/<id>/verify-email/
+No body. Marks the account's email address as verified, so the person can log in without using an email link. Use it when a verification email did not arrive. Response `200`: the user object (with `"email_verified": true`).
 
 ### GET /api/admin-panel/stats/
 Response:

@@ -93,3 +93,14 @@ class StatsView(APIView):
                 "assessments": {"total": Assessment.objects.count()},
             }
         )
+
+
+class VerifyUserEmailView(APIView):
+    permission_classes = [IsAdminRole]
+
+    def post(self, request, pk):
+        target = get_object_or_404(User, pk=pk)
+        if not target.email_verified:
+            target.email_verified = True
+            target.save(update_fields=["email_verified"])
+        return Response(AdminUserSerializer(target).data)

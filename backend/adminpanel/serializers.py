@@ -1,4 +1,4 @@
-﻿from rest_framework import serializers
+from rest_framework import serializers
 
 from accounts.models import User
 
@@ -8,7 +8,7 @@ class AdminUserSerializer(serializers.ModelSerializer):
         model = User
         fields = (
             "id", "email", "first_name", "last_name", "phone_number", "role",
-            "is_active", "date_joined", "last_login",
+            "email_verified", "is_active", "date_joined", "last_login",
         )
 
 
