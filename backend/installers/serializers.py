@@ -1,14 +1,35 @@
 ﻿from rest_framework import serializers
 
-from .models import InstallerProfile
+from .models import InstallerProfile, InstallerService
+
+
+class ServiceSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = InstallerService
+        fields = ("id", "name", "category", "description", "starting_price")
+        read_only_fields = ("id",)
+
+    def validate_name(self, value):
+        value = value.strip()
+        installer = self.context.get("installer")
+        if installer is not None:
+            clash = InstallerService.objects.filter(installer=installer, name__iexact=value)
+            if self.instance is not None:
+                clash = clash.exclude(pk=self.instance.pk)
+            if clash.exists():
+                raise serializers.ValidationError("You already offer a service with this name.")
+        return value
 
 
 class InstallerProfileSerializer(serializers.ModelSerializer):
+    services = ServiceSerializer(many=True, read_only=True)
+
     class Meta:
         model = InstallerProfile
         fields = (
             "id", "company_name", "description", "state", "city", "years_in_business",
             "website", "verification_status", "rejection_reason", "verified_at", "created_at",
+            "services",
         )
         read_only_fields = (
             "id", "verification_status", "rejection_reason", "verified_at", "created_at",
@@ -18,12 +39,13 @@ class InstallerProfileSerializer(serializers.ModelSerializer):
 class PublicInstallerSerializer(serializers.ModelSerializer):
     average_rating = serializers.SerializerMethodField()
     review_count = serializers.SerializerMethodField()
+    services = ServiceSerializer(many=True, read_only=True)
 
     class Meta:
         model = InstallerProfile
         fields = (
             "id", "company_name", "description", "state", "city", "years_in_business",
-            "website", "average_rating", "review_count",
+            "website", "average_rating", "review_count", "services",
         )
 
     def get_average_rating(self, obj):

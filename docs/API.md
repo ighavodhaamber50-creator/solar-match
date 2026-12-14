@@ -79,12 +79,12 @@ Response: `{"id", "email", "first_name", "last_name", "phone_number", "role", "e
 
 ## 2. Installers
 
-Installer profile object: `{"id", "company_name", "description", "state", "city", "years_in_business", "website", "verification_status", "rejection_reason", "verified_at", "created_at"}`.
+Installer profile object: `{"id", "company_name", "description", "state", "city", "years_in_business", "website", "verification_status", "rejection_reason", "verified_at", "created_at", "services"}`.
 `verification_status` is `pending`, `approved` or `rejected`. Installers cannot change it.
 
 ### GET /api/installers/
-Public directory. Only approved installers appear. Query parameters: `state`, `city` (case-insensitive exact match), `q` (company name contains), `page`.
-Each item: `{"id", "company_name", "description", "state", "city", "years_in_business", "website", "average_rating", "review_count"}`.
+Public directory. Only approved installers appear. Query parameters: `state`, `city` (case-insensitive exact match), `q` (company name contains), `service` (a service category such as `maintenance`), `page`.
+Each item: `{"id", "company_name", "description", "state", "city", "years_in_business", "website", "average_rating", "review_count", "services"}`.
 `average_rating` is a number rounded to one decimal, or `null` if there are no reviews yet.
 
 ### GET /api/installers/<id>/
@@ -106,6 +106,20 @@ Applications list. Query: `status` (`pending`, `approved`, `rejected`), `page`. 
 ### POST /api/installers/admin/<id>/verify/ (admin)
 Body: `{"status": "approved" | "rejected", "reason": "..."}`. `reason` is required when rejecting.
 Response `200`: the profile (with `user_email`).
+
+### GET /api/installers/me/services/ (installer)
+The installer's own services, alphabetical. Each: `{"id", "name", "category", "description", "starting_price"}`. `category` is `installation`, `battery_inverter`, `maintenance`, `repair` or `consultation`. `starting_price` is whole naira or `null`.
+
+### POST /api/installers/me/services/ (installer)
+Body: `name`, `category` (required); `description`, `starting_price` (optional). Response `201`: the service. `400` for a duplicate name (ignoring case), an invalid value, or more than 20 services. `404` if the installer has not created a profile yet.
+
+### PATCH /api/installers/me/services/<id>/ (installer)
+Partial update of the installer's own service. `404` for anyone else's service.
+
+### DELETE /api/installers/me/services/<id>/ (installer)
+Response `204`.
+
+Services are public: they appear in the `services` list of each directory entry and of `GET /api/installers/<id>/` for approved installers.
 
 ## 3. Quotations
 
@@ -225,6 +239,28 @@ Response:
   "assessments": {"total": 1}
 }
 ```
+
+## 8. Learning resources
+
+Short guides about solar energy for customers (how a system works, sizing, costs, choosing an installer, maintenance). Written and published by admins.
+
+### GET /api/learning/
+Public. Published articles only. Query: `category`, `q` (searches title, summary and text), `page` (12 per page). Items: `{"id", "title", "slug", "category", "category_label", "summary", "published_at"}`.
+
+### GET /api/learning/categories/
+Public. The categories for a filter menu: `[{"value": "basics", "label": "Solar basics"}, ...]`.
+
+### GET /api/learning/<slug>/
+Public. One published article with its full `body` (plain text with simple Markdown). `404` for drafts and unknown slugs.
+
+### GET /api/learning/admin/ (admin)
+All articles including drafts. Query: `published` (`true` or `false`), `page`. Items also include `author_email`.
+
+### POST /api/learning/admin/ (admin)
+Body: `title`, `category`, `summary` (up to 300 characters), `body` (required); `slug` (optional, generated from the title when omitted), `published` (default false). `400` for a reserved or duplicate slug.
+
+### GET /api/learning/admin/<id>/ (admin)
+One article. `PATCH` edits it (publishing sets `published_at` the first time) and `DELETE` removes it.
 
 ## Notes for the frontend
 

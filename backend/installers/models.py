@@ -33,3 +33,28 @@ class InstallerProfile(models.Model):
 
     def __str__(self):
         return f"{self.company_name} ({self.verification_status})"
+
+
+class InstallerService(models.Model):
+    class Category(models.TextChoices):
+        INSTALLATION = "installation", "System installation"
+        BATTERY_INVERTER = "battery_inverter", "Batteries and inverters"
+        MAINTENANCE = "maintenance", "Maintenance"
+        REPAIR = "repair", "Repairs"
+        CONSULTATION = "consultation", "Consultation and design"
+
+    installer = models.ForeignKey(InstallerProfile, on_delete=models.CASCADE, related_name="services")
+    name = models.CharField(max_length=120)
+    category = models.CharField(max_length=20, choices=Category.choices)
+    description = models.TextField(blank=True)
+    starting_price = models.PositiveIntegerField(null=True, blank=True, help_text="Whole naira")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["name", "id"]
+        constraints = [
+            models.UniqueConstraint(fields=["installer", "name"], name="unique_service_name_per_installer")
+        ]
+
+    def __str__(self):
+        return f"{self.name} ({self.installer})"
