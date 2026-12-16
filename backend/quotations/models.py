@@ -1,4 +1,4 @@
-﻿from django.conf import settings
+from django.conf import settings
 from django.db import models
 
 
@@ -10,6 +10,7 @@ class QuotationRequest(models.Model):
     class Status(models.TextChoices):
         OPEN = "open", "Open"
         ACCEPTED = "accepted", "A quotation was accepted"
+        CANCELLED = "cancelled", "Cancelled by customer"
 
     customer = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="quotation_requests"

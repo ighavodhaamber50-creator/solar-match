@@ -1,4 +1,4 @@
-﻿from django.contrib.auth import get_user_model
+from django.contrib.auth import get_user_model
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, status
@@ -13,7 +13,8 @@ from quotations.models import Quotation, QuotationRequest
 from reports.models import Report
 from reviews.models import Review
 
-from .serializers import ActiveSerializer, AdminUserSerializer
+from .models import ActivityEvent
+from .serializers import ActiveSerializer, ActivityEventSerializer, AdminUserSerializer
 
 User = get_user_model()
 
@@ -104,3 +105,16 @@ class VerifyUserEmailView(APIView):
             target.email_verified = True
             target.save(update_fields=["email_verified"])
         return Response(AdminUserSerializer(target).data)
+
+
+class ActivityFeedView(generics.ListAPIView):
+    permission_classes = [IsAdminRole]
+    pagination_class = StandardPagination
+    serializer_class = ActivityEventSerializer
+
+    def get_queryset(self):
+        qs = ActivityEvent.objects.select_related("actor")
+        event_type = self.request.query_params.get("event_type")
+        if event_type:
+            qs = qs.filter(event_type=event_type)
+        return qs

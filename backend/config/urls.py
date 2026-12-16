@@ -1,4 +1,4 @@
-﻿from django.contrib import admin
+from django.contrib import admin
 from django.http import JsonResponse
 from django.urls import include, path
 
@@ -19,4 +19,5 @@ urlpatterns = [
     path("api/reports/", include("reports.urls")),
     path("api/admin-panel/", include("adminpanel.urls")),
     path("api/learning/", include("learning.urls")),
+    path("api/notifications/", include("notifications.urls")),
 ]

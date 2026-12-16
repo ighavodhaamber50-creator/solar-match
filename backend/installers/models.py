@@ -58,3 +58,27 @@ class InstallerService(models.Model):
 
     def __str__(self):
         return f"{self.name} ({self.installer})"
+
+
+class InstallerDocument(models.Model):
+    class DocType(models.TextChoices):
+        CAC_CERTIFICATE = "cac_certificate", "CAC certificate"
+        CERTIFICATION = "certification", "Certification"
+        TAX_CLEARANCE = "tax_clearance", "Tax clearance"
+        OTHER = "other", "Other"
+
+    installer = models.ForeignKey(
+        InstallerProfile, on_delete=models.CASCADE, related_name="documents"
+    )
+    doc_type = models.CharField(max_length=30, choices=DocType.choices)
+    file_data = models.BinaryField()
+    content_type = models.CharField(max_length=50)
+    file_size = models.PositiveIntegerField()
+    original_name = models.CharField(max_length=255)
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-uploaded_at", "-id"]
+
+    def __str__(self):
+        return f"{self.original_name} ({self.doc_type})"

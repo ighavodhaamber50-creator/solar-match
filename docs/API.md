@@ -121,6 +121,22 @@ Response `204`.
 
 Services are public: they appear in the `services` list of each directory entry and of `GET /api/installers/<id>/` for approved installers.
 
+### GET /api/installers/me/documents/ (installer)
+The installer's uploaded verification documents (newest first). Each: `{"id", "doc_type", "original_name", "content_type", "file_size", "uploaded_at"}`.
+
+### POST /api/installers/me/documents/ (installer)
+Multipart form-data upload: `doc_type` (`cac_certificate`, `certification`, `tax_clearance`, or `other`) and `file` (PDF, JPEG, or PNG verified by file signature, max 2 MB, max 5 documents per installer). Response `201`: the document metadata.
+
+### DELETE /api/installers/me/documents/<id>/ (installer)
+Deletes one of the installer's own documents. Response `204`.
+
+### GET /api/installers/admin/<id>/documents/ (admin)
+Lists all verification documents uploaded by installer `<id>`.
+
+### GET /api/installers/admin/documents/<doc_id>/download/ (admin)
+Downloads the raw file (`Content-Disposition: attachment`). Never public.
+
+
 ## 3. Quotations
 
 Quotation object: `{"id", "installer_id", "company_name", "amount", "system_description", "estimated_duration_days", "valid_until", "notes", "status", "created_at"}`.
@@ -154,6 +170,13 @@ Response `201`: the quotation. `400` if the request is no longer open or the ins
 
 ### GET /api/quotations/mine/ (approved installer)
 The installer's own quotations, paginated, newest first.
+
+### POST /api/quotations/requests/<id>/cancel/ (customer)
+Cancels an `open` quotation request owned by the customer, marks any `submitted` quotations as `rejected`, and sets request status to `cancelled`. Response `200`: updated request object.
+
+### POST /api/quotations/<id>/withdraw/ (approved installer)
+Withdraws and deletes the installer's own `submitted` quotation while the parent request is still `open`. Response `204`.
+
 
 ## 4. Reviews
 
@@ -261,6 +284,26 @@ Body: `title`, `category`, `summary` (up to 300 characters), `body` (required); 
 
 ### GET /api/learning/admin/<id>/ (admin)
 One article. `PATCH` edits it (publishing sets `published_at` the first time) and `DELETE` removes it.
+
+
+## 6. Notifications (login required)
+
+### GET /api/notifications/
+Paginated list of the current user's notifications (newest first). Optional query: `?unread=true`. Each: `{"id", "event_type", "title", "message", "is_read", "created_at"}`.
+
+### GET /api/notifications/unread-count/
+Response `200`: `{"unread_count": <int>}`.
+
+### POST /api/notifications/<id>/read/
+Marks one of the user's notifications as read. Response `200`: updated notification object.
+
+### POST /api/notifications/read-all/
+Marks all unread notifications for the user as read. Response `200`: `{"marked_read": <int>}`.
+
+## 7. Admin activity feed (admin)
+
+### GET /api/admin-panel/activity/
+Paginated chronological feed of key platform events (newest first). Optional query: `?event_type=<type>`. Each: `{"id", "event_type", "summary", "actor_email", "created_at"}`.
 
 ## Notes for the frontend
 

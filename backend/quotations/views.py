@@ -1,4 +1,4 @@
-﻿from django.db import transaction
+from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import generics, status
@@ -135,3 +135,46 @@ class MyQuotationsView(generics.ListAPIView):
             .select_related("installer")
             .order_by("-created_at")
         )
+
+
+class CancelRequestView(APIView):
+    permission_classes = [IsCustomer]
+
+    def post(self, request, pk):
+        with transaction.atomic():
+            quotation_request = get_object_or_404(
+                QuotationRequest.objects.select_for_update(), pk=pk, customer=request.user
+            )
+            if quotation_request.status != QuotationRequest.Status.OPEN:
+                return Response(
+                    {"detail": "Only open quotation requests can be cancelled."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            quotation_request.quotations.filter(status=Quotation.Status.SUBMITTED).update(
+                status=Quotation.Status.REJECTED
+            )
+            quotation_request.status = QuotationRequest.Status.CANCELLED
+            quotation_request.save(update_fields=["status", "updated_at"])
+        return Response(QuotationRequestSerializer(quotation_request).data)
+
+
+class WithdrawQuotationView(APIView):
+    permission_classes = [IsApprovedInstaller]
+
+    def post(self, request, pk):
+        with transaction.atomic():
+            quotation = get_object_or_404(
+                Quotation.objects.select_related("quotation_request"),
+                pk=pk,
+                installer=request.user.installer_profile,
+            )
+            if (
+                quotation.status != Quotation.Status.SUBMITTED
+                or quotation.quotation_request.status != QuotationRequest.Status.OPEN
+            ):
+                return Response(
+                    {"detail": "Only submitted quotations on open requests can be withdrawn."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            quotation.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)

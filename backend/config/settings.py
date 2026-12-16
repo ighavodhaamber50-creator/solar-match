@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     "reports",
     "adminpanel",
     "learning",
+    "notifications",
 ]
 
 MIDDLEWARE = [

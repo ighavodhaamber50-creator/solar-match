@@ -1,6 +1,6 @@
 ﻿from rest_framework import serializers
 
-from .models import InstallerProfile, InstallerService
+from .models import InstallerDocument, InstallerProfile, InstallerService
 
 
 class ServiceSerializer(serializers.ModelSerializer):
@@ -71,3 +71,10 @@ class VerificationDecisionSerializer(serializers.Serializer):
         if attrs["status"] == "rejected" and not attrs.get("reason", "").strip():
             raise serializers.ValidationError({"reason": "A reason is required when rejecting."})
         return attrs
+
+
+class InstallerDocumentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = InstallerDocument
+        fields = ("id", "doc_type", "original_name", "content_type", "file_size", "uploaded_at")
+        read_only_fields = ("id", "content_type", "file_size", "uploaded_at")

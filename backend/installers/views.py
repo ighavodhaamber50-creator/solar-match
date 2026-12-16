@@ -1,24 +1,31 @@
-﻿from django.db.models import Avg, Count, Q
+from pathlib import Path
+from django.db.models import Avg, Count, Q
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import generics, status
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
+from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.views import APIView
 
-from .models import InstallerProfile, InstallerService
+from .models import InstallerDocument, InstallerProfile, InstallerService
 from .permissions import IsAdminRole, IsInstaller
 from .serializers import (
     AdminInstallerSerializer,
     InstallerProfileSerializer,
     PublicInstallerSerializer,
+    InstallerDocumentSerializer,
     ServiceSerializer,
     VerificationDecisionSerializer,
 )
 
 Status = InstallerProfile.VerificationStatus
+from .validators import detect_document_type
+
 MAX_SERVICES = 20
+MAX_DOCUMENTS = 5
 
 
 def approved_with_ratings():
@@ -160,3 +167,81 @@ class AdminVerifyView(APIView):
             profile.verified_at = None
         profile.save()
         return Response(AdminInstallerSerializer(profile).data)
+
+
+class MyDocumentsView(APIView):
+    permission_classes = [IsInstaller]
+    parser_classes = [MultiPartParser, FormParser]
+
+    def get(self, request):
+        profile = get_object_or_404(InstallerProfile, user=request.user)
+        docs = profile.documents.all()
+        return Response(InstallerDocumentSerializer(docs, many=True).data)
+
+    def post(self, request):
+        profile = get_object_or_404(InstallerProfile, user=request.user)
+        if profile.documents.count() >= MAX_DOCUMENTS:
+            return Response(
+                {"detail": f"You can upload at most {MAX_DOCUMENTS} documents."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        doc_type = request.data.get("doc_type", "")
+        valid_types = dict(InstallerDocument.DocType.choices)
+        if doc_type not in valid_types:
+            return Response(
+                {"doc_type": [f"Choose one of: {', '.join(valid_types.keys())}"]},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        uploaded = request.FILES.get("file")
+        if uploaded is None:
+            return Response({"file": ["A file is required."]}, status=status.HTTP_400_BAD_REQUEST)
+
+        raw_bytes = uploaded.read()
+        try:
+            content_type = detect_document_type(raw_bytes)
+        except Exception as exc:
+            msg = exc.messages[0] if hasattr(exc, "messages") and exc.messages else str(exc)
+            return Response({"file": [msg]}, status=status.HTTP_400_BAD_REQUEST)
+
+        safe_name = Path(uploaded.name or "document").name[:255] or "document"
+        doc = InstallerDocument.objects.create(
+            installer=profile,
+            doc_type=doc_type,
+            file_data=raw_bytes,
+            content_type=content_type,
+            file_size=len(raw_bytes),
+            original_name=safe_name,
+        )
+        return Response(InstallerDocumentSerializer(doc).data, status=status.HTTP_201_CREATED)
+
+
+class MyDocumentDetailView(APIView):
+    permission_classes = [IsInstaller]
+
+    def delete(self, request, pk):
+        doc = get_object_or_404(InstallerDocument, pk=pk, installer__user=request.user)
+        doc.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class AdminInstallerDocumentsView(APIView):
+    permission_classes = [IsAdminRole]
+
+    def get(self, request, pk):
+        profile = get_object_or_404(InstallerProfile, pk=pk)
+        docs = profile.documents.all()
+        return Response(InstallerDocumentSerializer(docs, many=True).data)
+
+
+class AdminDocumentDownloadView(APIView):
+    permission_classes = [IsAdminRole]
+
+    def get(self, request, doc_id):
+        doc = get_object_or_404(InstallerDocument, pk=doc_id)
+        response = HttpResponse(bytes(doc.file_data), content_type=doc.content_type)
+        safe_filename = doc.original_name.replace('"', "")
+        response["Content-Disposition"] = f'attachment; filename="{safe_filename}"'
+        response["Content-Length"] = str(doc.file_size)
+        return response
