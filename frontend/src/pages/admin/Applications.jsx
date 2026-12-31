@@ -60,7 +60,7 @@ export default function Applications() {
     }
   }
 
-  const tab = (active) => `border-b-2 px-1 pb-2 text-sm font-semibold ${active ? 'border-brand text-brand' : 'border-transparent text-stone-500 hover:text-ink'}`
+  const tab = (active) => `border-b-2 px-1 pb-2 text-sm font-semibold ${active ? 'border-brand text-link' : 'border-transparent text-stone-500 hover:text-ink'}`
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -85,7 +85,7 @@ export default function Applications() {
               {data.results.map((a) => {
                 const tags = serviceTags(a.services)
                 return (
-                  <li key={a.id} className="rounded-xl border border-stone-200 bg-white p-5">
+                  <li key={a.id} className="rounded-xl border border-stone-200 bg-surface p-5">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="text-base font-semibold text-ink">{a.company_name}</p>
@@ -100,7 +100,7 @@ export default function Applications() {
                       <div><dt className="inline text-stone-500">Submitted: </dt><dd className="inline font-medium text-ink">{formatDate(a.created_at)}</dd></div>
                     </dl>
                     {tags.length > 0 && (
-                      <p className="mt-2 flex flex-wrap gap-1.5">{tags.map((t) => <span key={t} className="rounded-full border border-stone-200 bg-[#F6F4F1] px-2.5 py-0.5 text-xs text-stone-700">{t}</span>)}</p>
+                      <p className="mt-2 flex flex-wrap gap-1.5">{tags.map((t) => <span key={t} className="rounded-full border border-stone-200 bg-canvas px-2.5 py-0.5 text-xs text-stone-700">{t}</span>)}</p>
                     )}
                     {a.verification_status === 'rejected' && a.rejection_reason && (
                       <p className="mt-3 text-sm text-red-800"><span className="font-semibold">Reason given: </span>{a.rejection_reason}</p>

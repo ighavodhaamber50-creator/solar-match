@@ -97,18 +97,18 @@ export default function RequestNew() {
       <p className="mt-1 text-sm text-stone-500">Pick up to 5 installers and tell them about your property.</p>
 
       <form onSubmit={handleSubmit} className="mt-6 grid gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border border-stone-200 bg-white p-5">
+        <section className="rounded-xl border border-stone-200 bg-surface p-5">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold text-ink">1. Choose installers</h2>
-            <span className="text-xs font-semibold text-brand">{count} of {MAX_INSTALLERS} selected</span>
+            <span className="text-xs font-semibold text-link">{count} of {MAX_INSTALLERS} selected</span>
           </div>
 
           {count > 0 && (
             <ul className="mt-3 flex flex-wrap gap-2">
               {Object.entries(selected).map(([id, name]) => (
-                <li key={id} className="inline-flex items-center gap-1 rounded-full bg-[#FBEAE7] py-1 pl-3 pr-1.5 text-xs font-medium text-brand">
+                <li key={id} className="inline-flex items-center gap-1 rounded-full bg-brand-tint py-1 pl-3 pr-1.5 text-xs font-medium text-link">
                   {name}
-                  <button type="button" onClick={() => toggle({ id, company_name: name })} aria-label={`Remove ${name}`} className="rounded-full p-0.5 hover:bg-white/60"><X size={14} /></button>
+                  <button type="button" onClick={() => toggle({ id, company_name: name })} aria-label={`Remove ${name}`} className="rounded-full p-0.5 hover:bg-surface/60"><X size={14} /></button>
                 </li>
               ))}
             </ul>
@@ -129,7 +129,7 @@ export default function RequestNew() {
               const checked = Boolean(selected[i.id])
               return (
                 <label key={i.id} className="flex cursor-pointer items-center gap-3 border-b border-stone-200 py-3 last:border-0">
-                  <input type="checkbox" checked={checked} disabled={!checked && full} onChange={() => toggle(i)} className="h-4 w-4 accent-[#C62828]" />
+                  <input type="checkbox" checked={checked} disabled={!checked && full} onChange={() => toggle(i)} className="h-4 w-4 accent-brand" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold text-ink">{i.company_name}</span>
                     <span className="block text-xs text-stone-500">{[i.city, i.state].filter(Boolean).join(', ')}</span>
@@ -144,7 +144,7 @@ export default function RequestNew() {
           {errors.installer_ids && <p className="mt-3 text-xs text-red-600">{errors.installer_ids}</p>}
         </section>
 
-        <section className="space-y-4 rounded-xl border border-stone-200 bg-white p-5">
+        <section className="space-y-4 rounded-xl border border-stone-200 bg-surface p-5">
           <h2 className="text-base font-semibold text-ink">2. Property details</h2>
           <Select label="Property type" name="property_type" value={form.property_type} onChange={update} options={PROPERTY_TYPES} error={errors.property_type} />
           <div className="grid grid-cols-2 gap-3">

@@ -62,7 +62,7 @@ export default function AdminReports() {
     }
   }
 
-  const tab = (active) => `border-b-2 px-1 pb-2 text-sm font-semibold ${active ? 'border-brand text-brand' : 'border-transparent text-stone-500 hover:text-ink'}`
+  const tab = (active) => `border-b-2 px-1 pb-2 text-sm font-semibold ${active ? 'border-brand text-link' : 'border-transparent text-stone-500 hover:text-ink'}`
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -87,7 +87,7 @@ export default function AdminReports() {
             <p className="mb-3 text-sm text-stone-500">{data.count} report{data.count === 1 ? '' : 's'}</p>
             <ul className="space-y-3">
               {data.results.map((r) => (
-                <li key={r.id} className="rounded-xl border border-stone-200 bg-white p-5">
+                <li key={r.id} className="rounded-xl border border-stone-200 bg-surface p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-base font-semibold text-ink">{REASONS[r.reason] || r.reason}</p>
@@ -98,7 +98,7 @@ export default function AdminReports() {
                   </div>
                   {r.details && <p className="mt-3 whitespace-pre-line text-sm text-stone-800">{r.details}</p>}
                   <p className="mt-3 text-sm">
-                    <Link to={`/admin/users?q=${encodeURIComponent(r.reported_user_email)}`} className="font-semibold text-brand hover:underline">Find this user</Link>
+                    <Link to={`/admin/users?q=${encodeURIComponent(r.reported_user_email)}`} className="font-semibold text-link hover:underline">Find this user</Link>
                     <span className="text-stone-400"> to deactivate the account if needed</span>
                   </p>
                   {r.status === 'open' ? (
@@ -107,7 +107,7 @@ export default function AdminReports() {
                       <Button variant="outline" onClick={() => open('dismissed', r)}>Dismiss</Button>
                     </div>
                   ) : (
-                    <p className="mt-3 rounded-lg bg-[#F6F4F1] p-3 text-sm text-stone-700">
+                    <p className="mt-3 rounded-lg bg-canvas p-3 text-sm text-stone-700">
                       <span className="font-semibold">Your note{r.resolved_at ? ` (${formatDate(r.resolved_at)})` : ''}: </span>{r.resolution_note}
                     </p>
                   )}

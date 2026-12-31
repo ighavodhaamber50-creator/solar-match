@@ -14,7 +14,7 @@ import { listUsers, setUserActive, verifyUserEmail } from '../../api/admin'
 import { getErrorMessage } from '../../api/errors'
 import { formatDate } from '../../utils/format'
 
-const field = 'mt-1 w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm font-normal focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20'
+const field = 'mt-1 w-full rounded-lg border border-stone-300 bg-surface px-3.5 py-2.5 text-sm font-normal focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20'
 const ROLE_TONES = { customer: 'blue', installer: 'amber', admin: 'red' }
 
 // Rebuilt (key) whenever the address changes, so Back and shared links fill the boxes correctly.
@@ -37,8 +37,8 @@ function FilterForm({ initial, onApply, onClear, hasFilters }) {
         </select>
       </label>
       <div className="flex gap-2 sm:col-span-2 lg:col-span-4">
-        <button className="rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">Search</button>
-        {hasFilters && <button type="button" onClick={onClear} className="rounded-lg border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:bg-stone-50">Clear filters</button>}
+        <button className="rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand hover:bg-brand-dark">Search</button>
+        {hasFilters && <button type="button" onClick={onClear} className="rounded-lg border border-stone-300 bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:bg-stone-50">Clear filters</button>}
       </div>
     </form>
   )
@@ -97,7 +97,7 @@ export default function Users() {
       <h1 className="text-2xl font-semibold text-ink">Users</h1>
       <p className="mt-1 text-sm text-stone-500">Search accounts, deactivate or reactivate them, and verify emails that never arrived.</p>
 
-      <div className="mt-5 rounded-xl border border-stone-200 bg-[#FBF8F4] p-4">
+      <div className="mt-5 rounded-xl border border-stone-200 bg-cream p-4">
         <FilterForm key={params.toString()} initial={filters} onApply={apply} onClear={() => setParams({})} hasFilters={hasFilters} />
       </div>
 
@@ -119,7 +119,7 @@ export default function Users() {
                 const name = `${u.first_name || ''} ${u.last_name || ''}`.trim()
                 const canToggle = u.role !== 'admin' && u.id !== me.id // the API refuses these, so we hide the button
                 return (
-                  <li key={u.id} className="rounded-xl border border-stone-200 bg-white p-4">
+                  <li key={u.id} className="rounded-xl border border-stone-200 bg-surface p-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-semibold text-ink">{u.email}{u.id === me.id && <span className="ml-2 text-xs font-normal text-stone-400">(you)</span>}</p>
@@ -133,9 +133,9 @@ export default function Users() {
                     </div>
                     <p className="mt-2 text-xs text-stone-400">Joined {formatDate(u.date_joined)} · Last login {u.last_login ? formatDate(u.last_login) : 'never'}</p>
                     <div className="mt-3 flex gap-4 text-sm font-semibold">
-                      {!u.email_verified && <button onClick={() => verify(u)} className="text-brand hover:underline">Verify email</button>}
+                      {!u.email_verified && <button onClick={() => verify(u)} className="text-link hover:underline">Verify email</button>}
                       {canToggle && (
-                        <button onClick={() => { setDialogError(''); setConfirming(u) }} className={u.is_active ? 'text-stone-500 hover:text-brand' : 'text-brand hover:underline'}>
+                        <button onClick={() => { setDialogError(''); setConfirming(u) }} className={u.is_active ? 'text-stone-500 hover:text-link' : 'text-link hover:underline'}>
                           {u.is_active ? 'Deactivate' : 'Reactivate'}
                         </button>
                       )}

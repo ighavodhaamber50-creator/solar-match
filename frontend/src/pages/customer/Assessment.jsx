@@ -25,7 +25,7 @@ const PRESETS = [['Refrigerator', 150, 1, 8], ['LED bulbs', 10, 6, 6], ['Ceiling
 let rowCounter = 0
 const newRow = (name = '', watts = '', quantity = 1, hours = '') => ({ key: ++rowCounter, name, watts, quantity, hours_per_day: hours })
 
-const cell = 'w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20'
+const cell = 'w-full rounded-lg border border-stone-300 bg-surface px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20'
 
 function Assumptions({ value }) {
   if (!value) return null
@@ -67,7 +67,7 @@ function Result({ result }) {
         <p className="text-xs font-semibold text-amber-900">Disclaimer</p>
         <p className="mt-1 text-xs text-amber-900">{result.disclaimer}</p>
       </div>
-      <Link to={`/customer/requests/new?${prefill}`} className="mt-5 block rounded-lg bg-brand py-3 text-center text-sm font-semibold text-white hover:bg-brand-dark">Request quotations</Link>
+      <Link to={`/customer/requests/new?${prefill}`} className="mt-5 block rounded-lg bg-brand py-3 text-center text-sm font-semibold text-on-brand hover:bg-brand-dark">Request quotations</Link>
     </div>
   )
 }
@@ -122,7 +122,7 @@ export default function Assessment() {
       <p className="mt-1 text-sm text-stone-500">List what you want to power. Our server estimates the system size for you.</p>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-6">
-        <section className="rounded-xl border border-stone-200 bg-white p-5">
+        <section className="rounded-xl border border-stone-200 bg-surface p-5">
           <h2 className="text-base font-semibold text-ink">About your property</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Select label="Property type" name="property_type" value={form.property_type} onChange={update} options={PROPERTY_TYPES} error={errors.property_type} />
@@ -133,12 +133,12 @@ export default function Assessment() {
           </div>
         </section>
 
-        <section className="rounded-xl border border-stone-200 bg-white p-5">
+        <section className="rounded-xl border border-stone-200 bg-surface p-5">
           <h2 className="text-base font-semibold text-ink">Your appliances</h2>
           <p className="mt-1 text-xs text-stone-500">Add up to 50. Check the watts on each appliance label.</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {PRESETS.map((p) => (
-              <button key={p[0]} type="button" onClick={() => addPreset(p)} className="rounded-full border border-stone-300 bg-[#F6F4F1] px-3 py-1 text-xs font-medium text-stone-700 hover:bg-stone-100">+ {p[0]}</button>
+              <button key={p[0]} type="button" onClick={() => addPreset(p)} className="rounded-full border border-stone-300 bg-canvas px-3 py-1 text-xs font-medium text-stone-700 hover:bg-stone-100">+ {p[0]}</button>
             ))}
           </div>
           <div className="mt-4 hidden grid-cols-[2fr_1fr_1fr_1fr_auto] gap-2 text-xs font-semibold text-stone-500 sm:grid">
@@ -151,14 +151,14 @@ export default function Assessment() {
                 <input aria-label={`Appliance ${i + 1} watts`} required type="number" min="1" max="50000" placeholder="Watts" value={r.watts} onChange={(e) => updateRow(r.key, 'watts', e.target.value)} className={cell} />
                 <input aria-label={`Appliance ${i + 1} quantity`} required type="number" min="1" max="500" placeholder="Qty" value={r.quantity} onChange={(e) => updateRow(r.key, 'quantity', e.target.value)} className={cell} />
                 <input aria-label={`Appliance ${i + 1} hours per day`} required type="number" min="0.1" max="24" step="0.1" placeholder="Hours" value={r.hours_per_day} onChange={(e) => updateRow(r.key, 'hours_per_day', e.target.value)} className={cell} />
-                <button type="button" disabled={rows.length === 1} onClick={() => setRows(rows.filter((x) => x.key !== r.key))} aria-label={`Remove appliance ${i + 1}`} className="flex h-9 w-8 items-center justify-center self-center text-stone-400 hover:text-brand disabled:opacity-30">
+                <button type="button" disabled={rows.length === 1} onClick={() => setRows(rows.filter((x) => x.key !== r.key))} aria-label={`Remove appliance ${i + 1}`} className="flex h-9 w-8 items-center justify-center self-center text-stone-400 hover:text-link disabled:opacity-30">
                   <X size={18} />
                 </button>
               </li>
             ))}
           </ul>
           {errors.appliances && <p className="mt-2 text-xs text-red-600">{errors.appliances}</p>}
-          <button type="button" disabled={rows.length >= 50} onClick={() => setRows([...rows, newRow()])} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline disabled:opacity-40">
+          <button type="button" disabled={rows.length >= 50} onClick={() => setRows([...rows, newRow()])} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-link hover:underline disabled:opacity-40">
             <Plus size={16} /> Add appliance
           </button>
         </section>
@@ -168,7 +168,7 @@ export default function Assessment() {
       </form>
 
       {result && (
-        <section ref={resultRef} className="mt-8 scroll-mt-6 rounded-xl border border-stone-200 bg-white p-5 sm:p-6">
+        <section ref={resultRef} className="mt-8 scroll-mt-6 rounded-xl border border-stone-200 bg-surface p-5 sm:p-6">
           <Result result={result} />
         </section>
       )}
@@ -176,7 +176,7 @@ export default function Assessment() {
       {history.data && history.data.results.length > 0 && (
         <section className="mt-10">
           <h2 className="text-base font-semibold text-ink">Your earlier assessments</h2>
-          <ul className="mt-3 divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
+          <ul className="mt-3 divide-y divide-stone-200 rounded-xl border border-stone-200 bg-surface">
             {history.data.results.map((a) => (
               <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
                 <span>
@@ -186,7 +186,7 @@ export default function Assessment() {
                 </span>
                 <span className="flex items-center gap-4">
                   <span className="text-xs text-stone-400">{formatDate(a.created_at)}</span>
-                  <button onClick={() => setResult(a)} className="font-semibold text-brand hover:underline">View</button>
+                  <button onClick={() => setResult(a)} className="font-semibold text-link hover:underline">View</button>
                 </span>
               </li>
             ))}

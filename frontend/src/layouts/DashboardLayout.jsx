@@ -4,9 +4,11 @@ import {
   LayoutDashboard, Search, Sun, ClipboardList, BookOpen, User, Building2, Wrench,
   Inbox, FileText, Star, Flag, Users, FileCheck, LogOut, Menu, X,
 } from 'lucide-react'
+import Logo from '../components/ui/Logo'
+import ThemeToggle from '../components/ui/ThemeToggle'
 import { useAuth } from '../context/auth-context'
 
-// The menu each role sees. Matches the Figma screens.
+// The menu each role sees.
 const NAV = {
   customer: [
     { to: '/customer', label: 'Overview', icon: LayoutDashboard, end: true },
@@ -43,20 +45,17 @@ export default function DashboardLayout() {
   const initials = name.slice(0, 2).toUpperCase()
 
   return (
-    <div className="min-h-screen bg-[#F6F4F1] md:flex">
-      {open && <div className="fixed inset-0 z-30 bg-black/30 md:hidden" onClick={() => setOpen(false)} />}
+    <div className="min-h-screen bg-canvas md:flex">
+      {open && <div className="fixed inset-0 z-30 bg-black/50 md:hidden" onClick={() => setOpen(false)} />}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r border-stone-200 bg-[#FBF8F4] transition-transform md:static md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-60 flex-col bg-hero text-white transition-transform md:static md:translate-x-0 ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex items-center gap-2 p-5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand font-extrabold text-white">S</span>
-          <span className="text-lg font-bold text-ink">Solar Match</span>
-          <button className="ml-auto md:hidden" onClick={() => setOpen(false)} aria-label="Close menu">
-            <X size={20} />
-          </button>
+        <div className="flex items-center justify-between p-5">
+          <Logo onDark />
+          <button className="md:hidden" onClick={() => setOpen(false)} aria-label="Close menu"><X size={20} /></button>
         </div>
         <nav className="flex-1 space-y-1 px-3">
           {items.map(({ to, label, icon: Icon, end }) => (
@@ -67,35 +66,32 @@ export default function DashboardLayout() {
               onClick={() => setOpen(false)}
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm ${
-                  isActive ? 'bg-[#FBEAE7] font-semibold text-brand' : 'font-medium text-stone-700 hover:bg-stone-100'
+                  isActive ? 'bg-brand font-bold text-on-brand' : 'font-medium text-white/75 hover:bg-white/10 hover:text-white'
                 }`
               }
             >
-              <Icon size={18} />
+              <Icon size={18} aria-hidden="true" />
               {label}
             </NavLink>
           ))}
         </nav>
-        <div className="flex items-center gap-3 border-t border-stone-200 p-4">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FBEAE7] text-xs font-bold text-brand">{initials}</span>
+        <div className="flex items-center gap-3 border-t border-white/15 p-4">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-on-brand">{initials}</span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-ink">{name}</p>
-            <p className="truncate text-xs capitalize text-stone-500">{role}</p>
+            <p className="truncate text-sm font-semibold text-white">{name}</p>
+            <p className="truncate text-xs capitalize text-white/60">{role}</p>
           </div>
-          <button onClick={logout} title="Log out" aria-label="Log out" className="text-stone-500 hover:text-brand">
-            <LogOut size={18} />
-          </button>
+          <button onClick={logout} title="Log out" aria-label="Log out" className="text-white/70 hover:text-brand"><LogOut size={18} /></button>
         </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 border-b border-stone-200 bg-white px-4 py-3">
-          <button className="md:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
-            <Menu size={22} />
-          </button>
+        <header className="flex items-center gap-3 border-b border-stone-200 bg-surface px-4 py-3">
+          <button className="text-ink md:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu size={22} /></button>
           <p className="text-sm text-stone-500">
             Signed in as <span className="font-medium text-ink">{user.email}</span>
           </p>
+          <div className="ml-auto"><ThemeToggle /></div>
         </header>
         <main className="flex-1 p-4 md:p-8">
           {welcome && (
@@ -105,9 +101,7 @@ export default function DashboardLayout() {
                   ? 'Welcome to Solar Match! Create your business profile so an admin can approve it and you can start receiving requests.'
                   : 'Welcome to Solar Match! Start by finding an installer or running a solar assessment.'}
               </p>
-              <button onClick={() => setWelcome(null)} aria-label="Dismiss" className="shrink-0 text-green-700">
-                <X size={16} />
-              </button>
+              <button onClick={() => setWelcome(null)} aria-label="Dismiss" className="shrink-0 text-green-700"><X size={16} /></button>
             </div>
           )}
           <Outlet />

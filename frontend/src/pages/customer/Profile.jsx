@@ -41,7 +41,7 @@ export default function Profile() {
       <h1 className="text-2xl font-semibold text-ink">My profile</h1>
       <p className="mt-1 text-sm text-stone-500">Installers only see your phone number and email after you accept their quotation.</p>
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4 rounded-xl border border-stone-200 bg-white p-6">
+      <form onSubmit={handleSubmit} className="mt-6 space-y-4 rounded-xl border border-stone-200 bg-surface p-6">
         <div className="grid grid-cols-2 gap-3">
           <Input label="First name" name="first_name" value={form.first_name} onChange={update} error={errors.first_name} autoComplete="given-name" />
           <Input label="Last name" name="last_name" value={form.last_name} onChange={update} error={errors.last_name} autoComplete="family-name" />
@@ -49,7 +49,7 @@ export default function Profile() {
         <Input label="Phone number" name="phone_number" type="tel" value={form.phone_number} onChange={update} error={errors.phone_number} placeholder="0803 000 0000" autoComplete="tel" />
         <div>
           <p className="mb-1 text-xs font-semibold text-stone-700">Email address</p>
-          <p className="flex items-center gap-2 rounded-lg bg-[#F6F4F1] px-3.5 py-2.5 text-sm text-stone-700">
+          <p className="flex items-center gap-2 rounded-lg bg-canvas px-3.5 py-2.5 text-sm text-stone-700">
             {user.email} {user.email_verified && <Badge tone="green">Verified</Badge>}
           </p>
           <p className="mt-1 text-xs text-stone-500">Your email and account type can't be changed here.</p>

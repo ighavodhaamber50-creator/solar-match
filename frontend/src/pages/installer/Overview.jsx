@@ -43,13 +43,13 @@ export default function Overview() {
       </div>
 
       {approved && (
-        <dl className="mt-6 grid divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+        <dl className="mt-6 grid divide-y divide-stone-200 rounded-xl border border-stone-200 bg-surface sm:grid-cols-2 sm:divide-x sm:divide-y-0">
           <div className="p-5"><dt className="text-xs font-medium text-stone-500">Open requests</dt><dd className="mt-1 text-3xl font-semibold text-ink">{inbox.data?.count ?? '-'}</dd></div>
           <div className="p-5"><dt className="text-xs font-medium text-stone-500">Quotations sent</dt><dd className="mt-1 text-3xl font-semibold text-ink">{mine.data?.count ?? '-'}</dd></div>
         </dl>
       )}
 
-      <section className="mt-6 rounded-xl border border-stone-200 bg-white p-5">
+      <section className="mt-6 rounded-xl border border-stone-200 bg-surface p-5">
         <h2 className="text-base font-semibold text-ink">Getting started</h2>
         <ol className="mt-3 divide-y divide-stone-200">
           {steps.map((s) => (

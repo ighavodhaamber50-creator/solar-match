@@ -53,7 +53,7 @@ export default function Register() {
       <h1 className="text-3xl font-semibold text-ink">Create your account</h1>
       <p className="mt-2 text-sm text-stone-500">It takes about a minute.</p>
 
-      <div role="radiogroup" aria-label="Account type" className="mt-6 grid grid-cols-2 gap-1 rounded-lg bg-[#F6F4F1] p-1">
+      <div role="radiogroup" aria-label="Account type" className="mt-6 grid grid-cols-2 gap-1 rounded-lg bg-canvas p-1">
         {ROLES.map(({ value, label }) => (
           <button
             key={value}
@@ -61,7 +61,7 @@ export default function Register() {
             role="radio"
             aria-checked={role === value}
             onClick={() => setRole(value)}
-            className={`rounded-md py-2 text-sm ${role === value ? 'border border-stone-200 bg-white font-semibold text-ink' : 'font-medium text-stone-500'}`}
+            className={`rounded-md py-2 text-sm ${role === value ? 'border border-stone-200 bg-surface font-semibold text-ink' : 'font-medium text-stone-500'}`}
           >
             {label}
           </button>
@@ -86,7 +86,7 @@ export default function Register() {
         <Input label="Phone number (optional)" name="phone_number" type="tel" autoComplete="tel" placeholder="0803 000 0000" value={form.phone_number} onChange={update} error={errors.phone_number} />
         <Input label="Password" name="password" type="password" required autoComplete="new-password" placeholder="At least 8 characters" value={form.password} onChange={update} error={errors.password} />
         <label className="flex items-start gap-2 text-sm text-stone-600">
-          <input type="checkbox" required className="mt-0.5 h-4 w-4 accent-[#C62828]" />
+          <input type="checkbox" required className="mt-0.5 h-4 w-4 accent-brand" />
           I agree to the Terms and Privacy Policy
         </label>
         {error && <Alert>{error}</Alert>}
@@ -94,7 +94,7 @@ export default function Register() {
       </form>
 
       <p className="mt-6 text-center text-sm text-stone-500">
-        Already have an account? <Link to="/login" className="font-semibold text-brand hover:underline">Sign in</Link>
+        Already have an account? <Link to="/login" className="font-semibold text-link hover:underline">Sign in</Link>
       </p>
     </div>
   )

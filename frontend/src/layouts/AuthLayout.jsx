@@ -1,24 +1,22 @@
 import { Link, Outlet } from 'react-router-dom'
+import { Check } from 'lucide-react'
+import Logo from '../components/ui/Logo'
+import ThemeToggle from '../components/ui/ThemeToggle'
+import SolarHero from '../components/SolarHero'
 
-const POINTS = ['Verified installers across Oyo, Lagos and Abuja', 'Compare quotes side by side', 'Reviews from real homeowners']
+const POINTS = ['Verified installers across Nigeria', 'Compare quotations side by side', 'Reviews from real customers']
 
-function Logo({ light = false }) {
-  return (
-    <span className="flex items-center gap-2">
-      <span className={`flex h-8 w-8 items-center justify-center rounded-lg font-extrabold ${light ? 'bg-white text-brand' : 'bg-brand text-white'}`}>S</span>
-      <span className={`text-lg font-bold ${light ? 'text-white' : 'text-ink'}`}>Solar Match</span>
-    </span>
-  )
-}
-
-// variant "split": brand panel + form (login, register). variant "center": a card on a cream page.
+// variant "split": navy panel plus the form (login, register). variant "center": a card on the page (email and password pages).
 export default function AuthLayout({ variant = 'split' }) {
   if (variant === 'center') {
     return (
-      <div className="flex min-h-screen flex-col bg-[#F6F4F1] px-4 py-6">
-        <Link to="/" aria-label="Solar Match home"><Logo /></Link>
+      <div className="flex min-h-screen flex-col bg-canvas px-4 py-6">
+        <div className="flex items-center justify-between">
+          <Link to="/" aria-label="Solar Match home"><Logo /></Link>
+          <ThemeToggle />
+        </div>
         <div className="flex flex-1 items-center justify-center py-8">
-          <div className="w-full max-w-md rounded-xl border border-stone-200 bg-white p-6 sm:p-8">
+          <div className="w-full max-w-md rounded-2xl border border-stone-200 bg-surface p-6 sm:p-8">
             <Outlet />
           </div>
         </div>
@@ -27,30 +25,34 @@ export default function AuthLayout({ variant = 'split' }) {
   }
 
   return (
-    <div className="flex min-h-screen">
-      <aside className="hidden w-[40%] max-w-xl flex-col justify-between bg-[#A82020] p-12 text-white lg:flex">
-        <Link to="/" aria-label="Solar Match home"><Logo light /></Link>
+    <div className="flex min-h-screen bg-canvas">
+      <aside className="hidden w-[44%] max-w-2xl flex-col justify-between bg-hero p-12 text-white lg:flex">
+        <Link to="/" aria-label="Solar Match home"><Logo onDark /></Link>
         <div>
-          <h2 className="text-4xl font-semibold leading-tight">
-            Making reliable solar
-            <br />
-            energy easier to access.
+          <SolarHero className="mx-auto mb-8 w-full max-w-sm" />
+          <h2 className="text-4xl font-extrabold leading-tight">
+            Making reliable <span className="text-brand">solar energy</span> easier to access.
           </h2>
-          <ul className="mt-8 space-y-3 text-sm text-red-100">
+          <ul className="mt-6 space-y-3 text-sm text-white/80">
             {POINTS.map((point) => (
               <li key={point} className="flex items-center gap-3">
-                <span className="h-1.5 w-1.5 shrink-0 bg-red-100" />
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-on-brand"><Check size={12} strokeWidth={3} aria-hidden="true" /></span>
                 {point}
               </li>
             ))}
           </ul>
         </div>
-        <p className="text-xs text-red-200">© 2026 Solar Match</p>
+        <p className="text-xs text-white/50">© 2026 Solar Match</p>
       </aside>
-      <main className="flex flex-1 items-center justify-center px-5 py-10">
-        <div className="w-full max-w-md">
-          <Link to="/" className="mb-8 block lg:hidden" aria-label="Solar Match home"><Logo /></Link>
-          <Outlet />
+      <main className="flex flex-1 flex-col px-5 py-6">
+        <div className="flex items-center justify-between lg:justify-end">
+          <Link to="/" className="lg:hidden" aria-label="Solar Match home"><Logo /></Link>
+          <ThemeToggle />
+        </div>
+        <div className="flex flex-1 items-center justify-center py-8">
+          <div className="w-full max-w-md">
+            <Outlet />
+          </div>
         </div>
       </main>
     </div>

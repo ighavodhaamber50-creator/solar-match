@@ -26,7 +26,7 @@ export default function MyQuotations() {
         {error && <ErrorState message={error} onRetry={reload} />}
         {!loading && data && (data.results.length === 0 ? (
           <EmptyState title="No quotations yet" text="Open a request in your inbox and send your price.">
-            <Link to="/installer/inbox" className="inline-block rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">Go to inbox</Link>
+            <Link to="/installer/inbox" className="inline-block rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand hover:bg-brand-dark">Go to inbox</Link>
           </EmptyState>
         ) : (
           <>
@@ -34,7 +34,7 @@ export default function MyQuotations() {
               {data.results.map((q) => {
                 const s = quotationStatus(q)
                 return (
-                  <li key={q.id} className={`rounded-xl border bg-white p-5 ${q.status === 'accepted' ? 'border-green-300' : 'border-stone-200'}`}>
+                  <li key={q.id} className={`rounded-xl border bg-surface p-5 ${q.status === 'accepted' ? 'border-green-300' : 'border-stone-200'}`}>
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <p className="text-2xl font-semibold text-ink">{formatNaira(q.amount)}</p>
@@ -45,7 +45,7 @@ export default function MyQuotations() {
                     <p className="mt-3 text-sm text-stone-700">{q.system_description}</p>
                     <p className="mt-2 text-sm text-stone-500">{q.estimated_duration_days} day{q.estimated_duration_days === 1 ? '' : 's'} · valid until {formatDate(`${q.valid_until}T00:00:00`)}</p>
                     {q.notes && <p className="mt-2 text-sm text-stone-600"><span className="text-stone-500">Notes: </span>{q.notes}</p>}
-                    {q.status === 'accepted' && <Link to="/installer/inbox?status=accepted" className="mt-3 inline-block text-sm font-semibold text-brand hover:underline">See the customer's contact details</Link>}
+                    {q.status === 'accepted' && <Link to="/installer/inbox?status=accepted" className="mt-3 inline-block text-sm font-semibold text-link hover:underline">See the customer's contact details</Link>}
                   </li>
                 )
               })}

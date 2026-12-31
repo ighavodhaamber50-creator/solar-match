@@ -8,7 +8,7 @@ export default function Select({ label, error, options, className = '', ...props
       <select
         id={id}
         aria-invalid={Boolean(error)}
-        className={`w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 ${error ? 'border-red-500' : 'border-stone-300'}`}
+        className={`w-full rounded-lg border bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 ${error ? 'border-red-500' : 'border-stone-300'}`}
         {...props}
       >
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}

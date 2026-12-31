@@ -1,6 +1,6 @@
 const STYLES = {
-  primary: 'bg-brand text-white hover:bg-brand-dark',
-  outline: 'border border-stone-300 bg-white text-ink hover:bg-stone-50',
+  primary: 'bg-brand text-on-brand hover:bg-brand-dark',
+  outline: 'border border-stone-300 bg-surface text-ink hover:bg-stone-50',
 }
 
 export default function Button({ variant = 'primary', loading = false, disabled, className = '', children, ...props }) {

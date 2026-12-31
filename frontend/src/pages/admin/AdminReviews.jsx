@@ -61,7 +61,7 @@ export default function AdminReviews() {
     }
   }
 
-  const tab = (active) => `border-b-2 px-1 pb-2 text-sm font-semibold ${active ? 'border-brand text-brand' : 'border-transparent text-stone-500 hover:text-ink'}`
+  const tab = (active) => `border-b-2 px-1 pb-2 text-sm font-semibold ${active ? 'border-brand text-link' : 'border-transparent text-stone-500 hover:text-ink'}`
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -86,13 +86,13 @@ export default function AdminReviews() {
             <p className="mb-3 text-sm text-stone-500">{data.count} review{data.count === 1 ? '' : 's'}</p>
             <ul className="space-y-3">
               {data.results.map((r) => (
-                <li key={r.id} className="rounded-xl border border-stone-200 bg-white p-5">
+                <li key={r.id} className="rounded-xl border border-stone-200 bg-surface p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <StarRating rating={r.rating} size={16} />
                     <span className="text-xs text-stone-400">{formatDate(r.created_at)}</span>
                   </div>
                   <p className="mt-1 text-sm text-stone-600">
-                    For <Link to={`/installers/${r.installer_id}`} className="font-semibold text-ink hover:text-brand hover:underline">{r.company_name}</Link> by {r.customer_email}
+                    For <Link to={`/installers/${r.installer_id}`} className="font-semibold text-ink hover:text-link hover:underline">{r.company_name}</Link> by {r.customer_email}
                   </p>
                   {r.comment ? <p className="mt-3 whitespace-pre-line text-sm text-stone-800">{r.comment}</p> : <p className="mt-3 text-sm italic text-stone-400">No comment, rating only.</p>}
                   {status === 'hidden' && (
@@ -100,8 +100,8 @@ export default function AdminReviews() {
                   )}
                   <div className="mt-4 text-sm font-semibold">
                     {status === 'visible'
-                      ? <button onClick={() => open('hide', r)} className="text-stone-500 hover:text-brand">Hide review</button>
-                      : <button onClick={() => open('restore', r)} className="text-brand hover:underline">Restore review</button>}
+                      ? <button onClick={() => open('hide', r)} className="text-stone-500 hover:text-link">Hide review</button>
+                      : <button onClick={() => open('restore', r)} className="text-link hover:underline">Restore review</button>}
                   </div>
                 </li>
               ))}

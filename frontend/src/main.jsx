@@ -5,16 +5,19 @@ import { GoogleOAuthProvider } from '@react-oauth/google'
 import './index.css'
 import App from './App.jsx'
 import { AuthProvider } from './context/AuthProvider.jsx'
+import { ThemeProvider } from './context/ThemeProvider.jsx'
 
 const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
 
 // Order matters: the router must wrap AuthProvider because AuthProvider uses navigate().
 const app = (
-  <BrowserRouter>
-    <AuthProvider>
-      <App />
-    </AuthProvider>
-  </BrowserRouter>
+  <ThemeProvider>
+    <BrowserRouter>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </BrowserRouter>
+  </ThemeProvider>
 )
 
 createRoot(document.getElementById('root')).render(

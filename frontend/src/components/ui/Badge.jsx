@@ -1,9 +1,9 @@
 const TONES = {
-  green: 'bg-[#E4F3EA] text-[#1E7345]',
-  amber: 'bg-[#FCF0D6] text-[#8A5700]',
-  blue: 'bg-[#E6ECF5] text-[#34507A]',
-  grey: 'bg-[#EEECE8] text-[#5F5C56]',
-  red: 'bg-[#FBEAE7] text-brand',
+  green: 'bg-tone-green-bg text-tone-green-fg',
+  amber: 'bg-tone-amber-bg text-tone-amber-fg',
+  blue: 'bg-tone-blue-bg text-tone-blue-fg',
+  grey: 'bg-tone-grey-bg text-tone-grey-fg',
+  red: 'bg-tone-red-bg text-tone-red-fg',
 }
 
 export default function Badge({ tone = 'grey', children }) {

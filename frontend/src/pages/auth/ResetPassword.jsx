@@ -39,7 +39,7 @@ export default function ResetPassword() {
       <div className="text-center">
         <h1 className="text-2xl font-semibold text-ink">This link is not complete</h1>
         <p className="mt-2 text-sm text-stone-500">Open the reset link from your email again, or ask for a new one.</p>
-        <Link to="/forgot-password" className="mt-5 inline-block text-sm font-semibold text-brand hover:underline">Get a new link</Link>
+        <Link to="/forgot-password" className="mt-5 inline-block text-sm font-semibold text-link hover:underline">Get a new link</Link>
       </div>
     )
   }
@@ -49,14 +49,14 @@ export default function ResetPassword() {
       <div className="text-center">
         <h1 className="text-2xl font-semibold text-ink">Password updated</h1>
         <p className="mt-2 text-sm text-stone-500">You have been signed out on all devices. Sign in with your new password.</p>
-        <Link to="/login" state={{ reset: true }} className="mt-6 block rounded-lg bg-brand py-3 text-sm font-semibold text-white hover:bg-brand-dark">Go to sign in</Link>
+        <Link to="/login" state={{ reset: true }} className="mt-6 block rounded-lg bg-brand py-3 text-sm font-semibold text-on-brand hover:bg-brand-dark">Go to sign in</Link>
       </div>
     )
   }
 
   return (
     <div className="text-center">
-      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FBEAE7] text-brand">
+      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-tint text-link">
         <KeyRound size={26} />
       </span>
       <h1 className="mt-5 text-2xl font-semibold text-ink">Set a new password</h1>

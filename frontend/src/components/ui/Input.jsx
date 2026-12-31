@@ -19,7 +19,7 @@ export default function Input({ label, error, hint, type = 'text', className = '
           type={isPassword && show ? 'text' : type}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
-          className={`w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-stone-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 ${
+          className={`w-full rounded-lg border bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-stone-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 ${
             error ? 'border-red-500' : 'border-stone-300'
           } ${isPassword ? 'pr-10' : ''}`}
           {...props}

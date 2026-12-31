@@ -15,8 +15,8 @@ function SearchBox({ initial, onSearch }) {
     <form onSubmit={(e) => { e.preventDefault(); onSearch(value) }} className="flex gap-2">
       <label htmlFor="learn-search" className="sr-only">Search guides</label>
       <input id="learn-search" value={value} onChange={(e) => setValue(e.target.value)} placeholder="Search guides"
-        className="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 sm:w-80" />
-      <button className="rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">Search</button>
+        className="w-full rounded-lg border border-stone-300 bg-surface px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 sm:w-80" />
+      <button className="rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand hover:bg-brand-dark">Search</button>
     </form>
   )
 }
@@ -37,7 +37,7 @@ export default function Learn() {
     setParams(next)
   }
 
-  const chip = (active) => `rounded-full border px-4 py-1.5 text-sm font-medium ${active ? 'border-brand bg-brand text-white' : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-50'}`
+  const chip = (active) => `rounded-full border px-4 py-1.5 text-sm font-medium ${active ? 'border-brand bg-brand text-on-brand' : 'border-stone-300 bg-surface text-stone-700 hover:bg-stone-50'}`
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">

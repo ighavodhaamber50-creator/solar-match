@@ -51,7 +51,7 @@ function ServiceForm({ initial, submitLabel, onSave, onCancel }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-stone-300 bg-[#FBF8F4] p-5">
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-stone-300 bg-cream p-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <Input label="Service name" name="name" required maxLength={100} value={form.name} onChange={update} placeholder="Rooftop solar installation" error={errors.name} />
         <Select label="Category" name="category" value={form.category} onChange={update} options={SERVICE_CATEGORIES} error={errors.category} />
@@ -82,7 +82,7 @@ export default function Services() {
   if (!profile) {
     return (
       <EmptyState title="Create your business profile first" text="You can add services once your profile exists.">
-        <Link to="/installer/profile" className="inline-block rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">Create profile</Link>
+        <Link to="/installer/profile" className="inline-block rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand hover:bg-brand-dark">Create profile</Link>
       </EmptyState>
     )
   }
@@ -133,7 +133,7 @@ export default function Services() {
               {editingId === s.id ? (
                 <ServiceForm initial={s} submitLabel="Save changes" onCancel={() => setEditingId(null)} onSave={async (payload) => { await updateService(s.id, payload); setEditingId(null); services.reload() }} />
               ) : (
-                <div className="rounded-xl border border-stone-200 bg-white p-5">
+                <div className="rounded-xl border border-stone-200 bg-surface p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-base font-semibold text-ink">{s.name}</p>
@@ -143,8 +143,8 @@ export default function Services() {
                   </div>
                   {s.description && <p className="mt-3 text-sm text-stone-600">{s.description}</p>}
                   <div className="mt-4 flex gap-4 text-sm font-semibold">
-                    <button onClick={() => { setEditingId(s.id); setAdding(false) }} className="text-brand hover:underline">Edit</button>
-                    <button onClick={() => { setDeleteError(''); setDeleting(s) }} className="text-stone-500 hover:text-brand">Delete</button>
+                    <button onClick={() => { setEditingId(s.id); setAdding(false) }} className="text-link hover:underline">Edit</button>
+                    <button onClick={() => { setDeleteError(''); setDeleting(s) }} className="text-stone-500 hover:text-link">Delete</button>
                   </div>
                 </div>
               )}

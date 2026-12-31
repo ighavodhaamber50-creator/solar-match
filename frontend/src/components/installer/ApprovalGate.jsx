@@ -5,7 +5,7 @@ import ErrorState from '../ui/ErrorState'
 import EmptyState from '../ui/EmptyState'
 import { useInstaller } from '../../context/installer-context'
 
-const button = 'inline-block rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark'
+const button = 'inline-block rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand hover:bg-brand-dark'
 
 // Wrap pages that only approved installers can use (inbox, quoting). Until approved, the API
 // answers 403, so we show a clear screen instead of an error.
@@ -26,7 +26,7 @@ export default function ApprovalGate({ children }) {
     return (
       <div className="mx-auto max-w-2xl space-y-5">
         <StatusBanner profile={profile} />
-        <div className="rounded-xl border border-stone-200 bg-white p-6">
+        <div className="rounded-xl border border-stone-200 bg-surface p-6">
           <h2 className="text-base font-semibold text-ink">What happens next</h2>
           <ol className="mt-3 space-y-3 text-sm text-stone-700">
             {(rejected
@@ -34,7 +34,7 @@ export default function ApprovalGate({ children }) {
               : ['An admin reviews your profile', 'You are approved, or told what to fix', 'Your inbox and quoting unlock']
             ).map((step, i) => (
               <li key={step} className="flex items-center gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FBEAE7] text-xs font-bold text-brand">{i + 1}</span>
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-tint text-xs font-bold text-link">{i + 1}</span>
                 {step}
               </li>
             ))}

@@ -29,7 +29,7 @@ export default function ForgotPassword() {
 
   return (
     <div className="text-center">
-      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FBEAE7] text-brand">
+      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-tint text-link">
         <KeyRound size={26} />
       </span>
       <h1 className="mt-5 text-2xl font-semibold text-ink">Reset your password</h1>
@@ -49,7 +49,7 @@ export default function ForgotPassword() {
           <p className="mt-4 text-xs text-stone-400">Signed up with Google? Use this to set a password too.</p>
         </>
       )}
-      <Link to="/login" className="mt-5 inline-block text-sm font-semibold text-brand hover:underline">Back to sign in</Link>
+      <Link to="/login" className="mt-5 inline-block text-sm font-semibold text-link hover:underline">Back to sign in</Link>
     </div>
   )
 }
