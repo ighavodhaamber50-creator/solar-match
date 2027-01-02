@@ -7,7 +7,9 @@ import OrDivider from '../../components/ui/OrDivider'
 import GoogleButton from '../../components/ui/GoogleButton'
 import { GOOGLE_ENABLED } from '../../utils/google'
 import { register } from '../../api/auth'
-import { getErrorMessage, getFieldErrors } from '../../api/errors'
+import { getErrorMessage, getFieldErrors, isEmailNotVerified } from '../../api/errors'
+import { useAuth } from '../../context/auth-context'
+import { homeForRole } from '../../routes/roleHome'
 import { useGoogleSignIn } from './useGoogleSignIn'
 
 const ROLES = [
@@ -17,6 +19,7 @@ const ROLES = [
 
 export default function Register() {
   const navigate = useNavigate()
+  const { login } = useAuth()
   const [role, setRole] = useState('customer')
   const [form, setForm] = useState({ first_name: '', last_name: '', email: '', phone_number: '', password: '' })
   const [errors, setErrors] = useState({})
@@ -39,7 +42,18 @@ export default function Register() {
       const payload = { ...form, role }
       if (!payload.phone_number) delete payload.phone_number
       await register(payload)
-      navigate('/check-your-email', { state: { email: form.email } })
+      // If the server does not require email verification, sign the person in straight away.
+      try {
+        const me = await login(form.email, form.password)
+        navigate(homeForRole(me.role) === '/installer' ? '/installer/profile' : homeForRole(me.role), { replace: true, state: { welcome: me.role } })
+      } catch (loginErr) {
+        if (isEmailNotVerified(loginErr)) {
+          navigate('/check-your-email', { state: { email: form.email } })
+        } else {
+          setError(getErrorMessage(loginErr))
+          setBusy(false)
+        }
+      }
     } catch (err) {
       const fields = getFieldErrors(err)
       setErrors(fields)

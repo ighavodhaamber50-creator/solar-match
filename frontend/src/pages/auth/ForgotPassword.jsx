@@ -36,7 +36,6 @@ export default function ForgotPassword() {
       {sent ? (
         <div className="mt-4 space-y-4 text-left">
           <Alert variant="success">If an account exists for {email}, we have sent a reset link. It works for 1 hour.</Alert>
-          <p className="text-center text-xs text-stone-400">During the demo, emails may not arrive.</p>
         </div>
       ) : (
         <>

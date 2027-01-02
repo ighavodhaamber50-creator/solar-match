@@ -61,7 +61,6 @@ export default function CheckYourEmail() {
         <Button loading={busy} disabled={cooldown > 0}>{cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend email'}</Button>
       </form>
 
-      <p className="mt-5 text-xs text-stone-400">During the demo, emails may not arrive. An admin can verify your account instead.</p>
       <Link to="/login" className="mt-5 inline-block text-sm font-semibold text-link hover:underline">Back to sign in</Link>
     </div>
   )

@@ -49,6 +49,14 @@ export default function Login() {
         {location.state?.reset && <Alert variant="success">Password updated. Sign in with your new password.</Alert>}
       </div>
 
+      {GOOGLE_ENABLED && (
+        <div className="mt-6">
+          {google.error && <div className="mb-3"><Alert>{google.error}</Alert></div>}
+          <GoogleButton onCredential={google.onCredential} onError={google.onError} text="signin_with" />
+          <OrDivider text="or with email" />
+        </div>
+      )}
+
       <form onSubmit={handleSubmit} className="mt-4 space-y-4">
         <Input label="Email address" type="email" required autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
         <div>
@@ -61,13 +69,6 @@ export default function Login() {
         <Button loading={busy}>{busy ? 'Signing in... this can take a few seconds' : 'Sign in'}</Button>
       </form>
 
-      {GOOGLE_ENABLED && (
-        <>
-          <OrDivider />
-          {google.error && <div className="mb-3"><Alert>{google.error}</Alert></div>}
-          <GoogleButton onCredential={google.onCredential} onError={google.onError} text="signin_with" />
-        </>
-      )}
 
       <p className="mt-8 text-center text-sm text-stone-500">
         New to Solar Match? <Link to="/register" className="font-semibold text-link hover:underline">Create an account</Link>

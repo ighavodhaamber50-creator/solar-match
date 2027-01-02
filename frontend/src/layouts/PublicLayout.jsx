@@ -6,13 +6,20 @@ import ThemeToggle from '../components/ui/ThemeToggle'
 import { useAuth } from '../context/auth-context'
 import { homeForRole } from '../routes/roleHome'
 
-const LINKS = [['/', 'Home', true], ['/installers', 'Installers'], ['/learn', 'Learn']]
+const GUEST_LINKS = [['/', 'Home', true], ['/installers', 'Installers'], ['/learn', 'Learn']]
+// After login, each role sees the pages it actually uses. "Account" opens that person's details.
+const MEMBER_LINKS = {
+  customer: [['/', 'Home', true], ['/installers', 'Find Installers'], ['/customer/assessment', 'Assessment'], ['/customer/requests', 'My Requests'], ['/learn', 'Learn'], ['/customer/profile', 'Account']],
+  installer: [['/', 'Home', true], ['/installers', 'Installers'], ['/installer/inbox', 'Inbox'], ['/installer/quotations', 'My Quotations'], ['/learn', 'Learn'], ['/installer/profile', 'Account']],
+  admin: [['/', 'Home', true], ['/installers', 'Installers'], ['/admin/users', 'Users'], ['/learn', 'Learn']],
+}
 const gold = 'rounded-full bg-brand px-5 py-2 text-sm font-bold text-on-brand hover:bg-brand-dark'
 const plain = 'text-sm font-semibold text-white/80 hover:text-white'
 
 export default function PublicLayout() {
   const { user, loading, logout } = useAuth()
   const [open, setOpen] = useState(false)
+  const LINKS = (user && MEMBER_LINKS[user.role]) || GUEST_LINKS
   const navClass = ({ isActive }) =>
     `border-b-2 py-1 text-sm font-semibold ${isActive ? 'border-brand text-brand' : 'border-transparent text-white/80 hover:text-white'}`
 
@@ -33,19 +40,19 @@ export default function PublicLayout() {
       <header className="sticky top-0 z-30 bg-hero text-white">
         <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <Link to="/" aria-label="Solar Match home"><Logo onDark /></Link>
-          <div className="hidden items-center gap-7 md:flex">
+          <div className="hidden items-center gap-5 lg:flex">
             {LINKS.map(([to, label, end]) => <NavLink key={to} to={to} end={end} className={navClass}>{label}</NavLink>)}
           </div>
           <div className="flex items-center gap-3">
             <ThemeToggle className="text-white/80 hover:bg-white/10" />
-            <div className="hidden items-center gap-4 md:flex">{account}</div>
-            <button className="md:hidden" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
+            <div className="hidden items-center gap-4 lg:flex">{account}</div>
+            <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
               {open ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </nav>
         {open && (
-          <div className="space-y-4 border-t border-white/10 px-4 py-4 md:hidden">
+          <div className="space-y-4 border-t border-white/10 px-4 py-4 lg:hidden">
             <div className="flex flex-col gap-3">
               {LINKS.map(([to, label, end]) => <NavLink key={to} to={to} end={end} onClick={() => setOpen(false)} className="text-sm font-semibold text-white/90">{label}</NavLink>)}
             </div>
