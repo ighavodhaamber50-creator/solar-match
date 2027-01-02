@@ -8,9 +8,9 @@ export default function InstallerCard({ installer }) {
   const tags = serviceTags(services)
 
   return (
-    <Link to={`/installers/${id}`} className="flex h-full flex-col rounded-xl border border-stone-200 bg-white p-5 hover:border-stone-400">
+    <Link to={`/installers/${id}`} className="flex h-full flex-col rounded-xl border border-stone-200 bg-surface p-5 hover:border-stone-400">
       <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#FBEAE7] text-sm font-bold text-brand">{initials(company_name)}</span>
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-sm font-bold text-link">{initials(company_name)}</span>
         <div className="min-w-0">
           <h3 className="truncate text-base font-semibold text-ink">{company_name}</h3>
           <p className="flex items-center gap-1 text-xs text-stone-500">
@@ -26,7 +26,7 @@ export default function InstallerCard({ installer }) {
       {description && <p className="mt-3 line-clamp-2 text-sm text-stone-600">{description}</p>}
       <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
         {tags.slice(0, 3).map((tag) => (
-          <span key={tag} className="rounded-full border border-stone-200 bg-[#F6F4F1] px-2.5 py-1 text-xs font-medium text-stone-700">{tag}</span>
+          <span key={tag} className="rounded-full border border-stone-200 bg-canvas px-2.5 py-1 text-xs font-medium text-stone-700">{tag}</span>
         ))}
         {tags.length > 3 && <span className="px-1 py-1 text-xs text-stone-500">+{tags.length - 3} more</span>}
       </div>

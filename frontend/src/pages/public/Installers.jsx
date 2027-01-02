@@ -10,7 +10,7 @@ import { usePageTitle } from '../../hooks/usePageTitle'
 import { listInstallers } from '../../api/installers'
 import { SERVICE_CATEGORIES } from '../../utils/labels'
 
-const field = 'w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20'
+const field = 'w-full rounded-lg border border-stone-300 bg-surface px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20'
 
 // The form keeps its own typing. It is rebuilt (key) whenever the address changes, so the
 // Back button and shared links always fill the boxes correctly.
@@ -36,8 +36,8 @@ function FilterForm({ initial, onApply, onClear, hasFilters }) {
         </select>
       </label>
       <div className="flex gap-2 sm:col-span-2 lg:col-span-5">
-        <button className="rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">Search</button>
-        {hasFilters && <button type="button" onClick={onClear} className="rounded-lg border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:bg-stone-50">Clear filters</button>}
+        <button className="rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand hover:bg-brand-dark">Search</button>
+        {hasFilters && <button type="button" onClick={onClear} className="rounded-lg border border-stone-300 bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:bg-stone-50">Clear filters</button>}
       </div>
     </form>
   )
@@ -69,7 +69,7 @@ export default function Installers() {
       <h1 className="text-3xl font-semibold text-ink">Find installers</h1>
       <p className="mt-1 text-sm text-stone-500">Every installer here has been approved by a Solar Match admin.</p>
 
-      <div className="mt-6 rounded-xl border border-stone-200 bg-[#FBF8F4] p-4">
+      <div className="mt-6 rounded-xl border border-stone-200 bg-cream p-4">
         <FilterForm key={params.toString()} initial={filters} onApply={apply} onClear={() => setParams({})} hasFilters={hasFilters} />
       </div>
 

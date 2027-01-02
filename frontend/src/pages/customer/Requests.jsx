@@ -10,7 +10,7 @@ import { usePageTitle } from '../../hooks/usePageTitle'
 import { listRequests } from '../../api/customer'
 import { formatDate } from '../../utils/format'
 
-const primary = 'inline-block rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark'
+const primary = 'inline-block rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand hover:bg-brand-dark'
 
 export default function Requests() {
   usePageTitle('My requests')
@@ -42,7 +42,7 @@ export default function Requests() {
                 const sent = r.installers?.length ?? 0
                 return (
                   <li key={r.id}>
-                    <Link to={`/customer/requests/${r.id}`} className="block rounded-xl border border-stone-200 bg-white p-5 hover:border-stone-400">
+                    <Link to={`/customer/requests/${r.id}`} className="block rounded-xl border border-stone-200 bg-surface p-5 hover:border-stone-400">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="text-base font-semibold capitalize text-ink">{r.property_type} · {r.city}, {r.state}</p>
                         <Badge tone={r.status === 'accepted' ? 'blue' : 'green'}>{r.status === 'accepted' ? 'Accepted' : 'Open'}</Badge>

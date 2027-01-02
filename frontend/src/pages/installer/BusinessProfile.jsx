@@ -51,7 +51,7 @@ function ProfileForm({ profile, onSaved }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-stone-200 bg-white p-6">
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-stone-200 bg-surface p-6">
       <Input label="Company name" name="company_name" required value={form.company_name} onChange={update} error={errors.company_name} />
       <div className="grid gap-4 sm:grid-cols-2">
         <Input label="State" name="state" required value={form.state} onChange={update} placeholder="Oyo" error={errors.state} />

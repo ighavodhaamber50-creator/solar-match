@@ -44,7 +44,7 @@ export default function VerifyEmail() {
           <CheckCircle2 className="mx-auto text-green-600" size={48} />
           <h1 className="mt-4 text-2xl font-semibold text-ink">Email verified</h1>
           <p className="mt-2 text-sm text-stone-500">Taking you to sign in...</p>
-          <Link to="/login" state={{ verified: true }} className="mt-5 inline-block text-sm font-semibold text-brand hover:underline">Go to sign in now</Link>
+          <Link to="/login" state={{ verified: true }} className="mt-5 inline-block text-sm font-semibold text-link hover:underline">Go to sign in now</Link>
         </>
       )}
       {status === 'error' && (
@@ -52,7 +52,7 @@ export default function VerifyEmail() {
           <XCircle className="mx-auto text-red-600" size={48} />
           <h1 className="mt-4 text-2xl font-semibold text-ink">We could not verify your email</h1>
           <p className="mt-2 text-sm text-stone-500">{message}</p>
-          <div className="mt-5 flex flex-col gap-2 text-sm font-semibold text-brand">
+          <div className="mt-5 flex flex-col gap-2 text-sm font-semibold text-link">
             <Link to="/check-your-email" className="hover:underline">Send me a new link</Link>
             <Link to="/login" className="hover:underline">Back to sign in</Link>
           </div>

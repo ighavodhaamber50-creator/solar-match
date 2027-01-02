@@ -59,7 +59,7 @@ export default function Report() {
       ) : sent ? (
         <div className="mt-6"><Alert variant="success">Report sent. A Solar Match admin will review it. Thank you for telling us.</Alert></div>
       ) : (
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4 rounded-xl border border-stone-200 bg-white p-6">
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4 rounded-xl border border-stone-200 bg-surface p-6">
           <p className="text-sm text-stone-600">You are reporting <span className="font-semibold text-ink">{name}</span>.</p>
           <Select label="Reason" value={reason} onChange={(e) => setReason(e.target.value)} options={REASONS} />
           <Textarea label="Details (optional)" value={details} onChange={(e) => setDetails(e.target.value)} placeholder="What happened?" />
@@ -71,7 +71,7 @@ export default function Report() {
       {reports.data && reports.data.length > 0 && (
         <section className="mt-10">
           <h2 className="text-base font-semibold text-ink">Reports you have made</h2>
-          <ul className="mt-3 divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
+          <ul className="mt-3 divide-y divide-stone-200 rounded-xl border border-stone-200 bg-surface">
             {reports.data.map((r) => (
               <li key={r.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
                 <span className="text-ink">{reasonLabel(r.reason)}</span>
@@ -84,7 +84,7 @@ export default function Report() {
           </ul>
         </section>
       )}
-      <Link to="/" className="mt-8 inline-block text-sm font-semibold text-brand hover:underline">Back to home</Link>
+      <Link to="/" className="mt-8 inline-block text-sm font-semibold text-link hover:underline">Back to home</Link>
     </div>
   )
 }

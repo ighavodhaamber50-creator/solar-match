@@ -12,7 +12,7 @@ export default function ConfirmDialog({ title, children, confirmLabel, busy, err
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => !busy && onCancel()}>
-      <div role="dialog" aria-modal="true" aria-labelledby="dialog-title" className="w-full max-w-md rounded-xl bg-white p-6" onClick={(e) => e.stopPropagation()}>
+      <div role="dialog" aria-modal="true" aria-labelledby="dialog-title" className="w-full max-w-md rounded-xl bg-surface p-6" onClick={(e) => e.stopPropagation()}>
         <h2 id="dialog-title" className="text-lg font-semibold text-ink">{title}</h2>
         <div className="mt-2 space-y-2 text-sm text-stone-600">{children}</div>
         {error && <div className="mt-4"><Alert>{error}</Alert></div>}

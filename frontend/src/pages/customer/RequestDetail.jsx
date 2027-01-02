@@ -51,7 +51,7 @@ export default function RequestDetail() {
     return (
       <div className="mx-auto max-w-3xl">
         <ErrorState message={error} onRetry={reload} />
-        <Link to="/customer/requests" className="mt-4 inline-block text-sm font-semibold text-brand hover:underline">Back to my requests</Link>
+        <Link to="/customer/requests" className="mt-4 inline-block text-sm font-semibold text-link hover:underline">Back to my requests</Link>
       </div>
     )
   }
@@ -67,7 +67,7 @@ export default function RequestDetail() {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <Link to="/customer/requests" className="text-sm text-stone-500 hover:text-brand">&larr; My requests</Link>
+      <Link to="/customer/requests" className="text-sm text-stone-500 hover:text-link">&larr; My requests</Link>
 
       {location.state?.sent && !winner && <div className="mt-4"><Alert variant="success">Request sent. Installers usually reply within a few days.</Alert></div>}
       {winner && (
@@ -76,7 +76,7 @@ export default function RequestDetail() {
         </Alert></div>
       )}
 
-      <div className="mt-4 rounded-xl border border-stone-200 bg-white p-5">
+      <div className="mt-4 rounded-xl border border-stone-200 bg-surface p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h1 className="text-xl font-semibold capitalize text-ink">{request.property_type} · {request.city}, {request.state}</h1>
           <Badge tone={open ? 'green' : 'blue'}>{open ? 'Open' : 'Accepted'}</Badge>
@@ -97,7 +97,7 @@ export default function RequestDetail() {
       </div>
 
       {quotations.length === 0 ? (
-        <div className="mt-3 rounded-xl border border-dashed border-stone-300 bg-white p-10 text-center">
+        <div className="mt-3 rounded-xl border border-dashed border-stone-300 bg-surface p-10 text-center">
           <p className="text-sm font-semibold text-ink">No quotations yet</p>
           <p className="mt-1 text-sm text-stone-500">When an installer replies, the quotation shows up here.</p>
         </div>
@@ -106,10 +106,10 @@ export default function RequestDetail() {
           {quotations.map((q) => {
             const canAccept = open && q.status === 'submitted' && !isExpired(q)
             return (
-              <li key={q.id} className={`rounded-xl border bg-white p-5 ${q.status === 'accepted' ? 'border-green-300 bg-green-50/40' : 'border-stone-200'}`}>
+              <li key={q.id} className={`rounded-xl border bg-surface p-5 ${q.status === 'accepted' ? 'border-green-300 bg-green-50/40' : 'border-stone-200'}`}>
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
-                    <Link to={`/installers/${q.installer_id}`} className="text-base font-semibold text-ink hover:text-brand hover:underline">{q.company_name}</Link>
+                    <Link to={`/installers/${q.installer_id}`} className="text-base font-semibold text-ink hover:text-link hover:underline">{q.company_name}</Link>
                     <p className="mt-1 text-2xl font-semibold text-ink">{formatNaira(q.amount)}</p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {statusBadge(q)}
@@ -131,10 +131,10 @@ export default function RequestDetail() {
       )}
 
       {winner && (
-        <div className="mt-8 rounded-xl border border-stone-200 bg-[#FBF8F4] p-5">
+        <div className="mt-8 rounded-xl border border-stone-200 bg-cream p-5">
           <h2 className="text-base font-semibold text-ink">What next?</h2>
           <p className="mt-1 text-sm text-stone-600">After the work is done, tell other customers how it went.</p>
-          <Link to={`/customer/requests/${request.id}/review?quotation=${winner.id}`} className="mt-3 inline-block rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">Review {winner.company_name}</Link>
+          <Link to={`/customer/requests/${request.id}/review?quotation=${winner.id}`} className="mt-3 inline-block rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand hover:bg-brand-dark">Review {winner.company_name}</Link>
         </div>
       )}
 

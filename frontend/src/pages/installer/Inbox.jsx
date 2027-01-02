@@ -34,8 +34,8 @@ function RequestPanel({ request: r, justSent, onBack, onSent }) {
   const s = q && quotationStatus(q)
 
   return (
-    <div className="rounded-xl border border-stone-200 bg-white p-5 sm:p-6">
-      <button onClick={onBack} className="mb-3 text-sm text-stone-500 hover:text-brand lg:hidden">&larr; Back to inbox</button>
+    <div className="rounded-xl border border-stone-200 bg-surface p-5 sm:p-6">
+      <button onClick={onBack} className="mb-3 text-sm text-stone-500 hover:text-link lg:hidden">&larr; Back to inbox</button>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg font-semibold capitalize text-ink">{r.property_type} · {r.city}, {r.state}</h2>
         <Badge tone={r.status === 'open' ? 'green' : 'blue'}>{r.status === 'open' ? 'Open' : 'Closed'}</Badge>
@@ -55,7 +55,7 @@ function RequestPanel({ request: r, justSent, onBack, onSent }) {
           <p className="text-sm text-green-900">Phone: {r.customer_contact.phone_number ? <a className="font-semibold underline" href={`tel:${r.customer_contact.phone_number}`}>{r.customer_contact.phone_number}</a> : 'not provided'}</p>
         </div>
       ) : (
-        <div className="mt-5 flex items-center gap-2 rounded-lg border border-stone-200 bg-[#FBF8F4] p-3 text-sm text-stone-600">
+        <div className="mt-5 flex items-center gap-2 rounded-lg border border-stone-200 bg-cream p-3 text-sm text-stone-600">
           <Lock size={16} className="shrink-0" aria-hidden="true" />
           Customer contact details are shared only if your quotation is accepted.
         </div>
@@ -103,7 +103,7 @@ export default function Inbox() {
     setParams(next)
   }
 
-  const tab = (active) => `border-b-2 px-1 pb-2 text-sm font-semibold ${active ? 'border-brand text-brand' : 'border-transparent text-stone-500 hover:text-ink'}`
+  const tab = (active) => `border-b-2 px-1 pb-2 text-sm font-semibold ${active ? 'border-brand text-link' : 'border-transparent text-stone-500 hover:text-ink'}`
 
   return (
     <div className="mx-auto max-w-6xl">
@@ -126,7 +126,7 @@ export default function Inbox() {
               <ul className="space-y-2">
                 {data.results.map((r) => (
                   <li key={r.id}>
-                    <button onClick={() => change({ request: r.id })} className={`w-full rounded-xl border p-4 text-left ${r.id === selectedId ? 'border-brand bg-[#FBEAE7]' : 'border-stone-200 bg-white hover:border-stone-400'}`}>
+                    <button onClick={() => change({ request: r.id })} className={`w-full rounded-xl border p-4 text-left ${r.id === selectedId ? 'border-brand bg-brand-tint' : 'border-stone-200 bg-surface hover:border-stone-400'}`}>
                       <span className="flex items-start justify-between gap-2">
                         <span className="min-w-0">
                           <span className="block truncate text-sm font-semibold capitalize text-ink">{r.property_type} · {r.city}, {r.state}</span>
@@ -150,7 +150,7 @@ export default function Inbox() {
           ) : selectedId && data ? (
             <EmptyState title="Request not on this page" text="Go back to the list and choose it again." />
           ) : (
-            <div className="hidden rounded-xl border border-dashed border-stone-300 bg-white p-10 text-center text-sm text-stone-500 lg:block">Choose a request to see the details.</div>
+            <div className="hidden rounded-xl border border-dashed border-stone-300 bg-surface p-10 text-center text-sm text-stone-500 lg:block">Choose a request to see the details.</div>
           )}
         </div>
       </div>

@@ -41,7 +41,7 @@ export default function CheckYourEmail() {
 
   return (
     <div className="text-center">
-      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FBEAE7] text-brand">
+      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-tint text-link">
         <Mail size={26} />
       </span>
       <h1 className="mt-5 text-2xl font-semibold text-ink">Check your email</h1>
@@ -61,8 +61,7 @@ export default function CheckYourEmail() {
         <Button loading={busy} disabled={cooldown > 0}>{cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend email'}</Button>
       </form>
 
-      <p className="mt-5 text-xs text-stone-400">During the demo, emails may not arrive. An admin can verify your account instead.</p>
-      <Link to="/login" className="mt-5 inline-block text-sm font-semibold text-brand hover:underline">Back to sign in</Link>
+      <Link to="/login" className="mt-5 inline-block text-sm font-semibold text-link hover:underline">Back to sign in</Link>
     </div>
   )
 }
